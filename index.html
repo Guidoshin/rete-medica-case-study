@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rete Medica · Patient app and COT area · Guido Interlandi</title>
+<meta name="description" content="Product design case study: patient app and care-coordination area for Italy's Case della Comunità.">
+<meta property="og:title" content="Rete Medica · Patient app and COT area">
+<meta property="og:description" content="Product design case study by Guido Interlandi, with live demos.">
+<meta property="og:image" content="media/cover.jpg">
+<link rel="preload" href="demos/patient-app/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sora;font-weight:700;src:url(demos/patient-app/fonts/sora-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Plex;font-weight:400;src:url(demos/patient-app/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Plex;font-weight:600;src:url(demos/patient-app/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');font-display:swap}
+:root{--ink:#14182e;--mut:#5a5f78;--pri:#3b4ba8;--bg:#faf9fd;--line:#e2e4ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Plex,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 24px 80px}
+h1,h2{font-family:Sora,system-ui,sans-serif;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:26px;margin:56px 0 16px}
+.lead{font-size:20px;color:var(--mut);max-width:60ch;margin:16px 0 28px}
+.cover{width:100%;border-radius:24px;display:block}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;background:var(--pri);color:#fff;text-decoration:none;font-weight:600}
+.btn.out{background:#fff;color:var(--pri);border:1.5px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.grid img{width:100%;border-radius:18px;box-shadow:0 10px 30px -12px rgba(20,24,46,.25)}
+.wide{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wide img{width:100%;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:700px){.wide{grid-template-columns:1fr}}
+figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+footer{margin-top:56px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+a{color:var(--pri)}
+</style>
+</head>
+<body><div class="wrap">
+<p style="margin:0 0 8px;color:var(--pri);font-weight:600">Product design case study · Guido Interlandi</p>
+<h1>Rete Medica: patient app and COT area</h1>
+<p class="lead">Booking, family care and home visits for Italy's new public community health centres, the <i>Case della Comunità</i>. Designed and prototyped end to end.</p>
+<img class="cover" src="media/cover.jpg" alt="Three screens of the Rete Medica patient app: home, booking dialog, home visit tracking">
+<div class="cta"><a class="btn" href="demos/patient-app/">Open the patient app</a><a class="btn out" href="demos/cot/">Open the COT area</a><a class="btn out" href="https://github.com/Guidoshin/rete-medica-case-study">Read the case study</a></div>
+<p style="color:var(--mut);font-size:15px;margin:0">Demos in Italian, with sample data and no backend. On iPhone: Safari, then Share, then Add to Home Screen.</p>
+<h2>Patient app</h2>
+<div class="grid">
+<figure><img src="media/app/01-welcome.png" alt="Welcome screen with Face ID, sign-up and SPID/CIE" loading="lazy"><figcaption>Face ID, or sign up; SPID/CIE below</figcaption></figure>
+<figure><img src="media/app/04-home.png" alt="Home screen" loading="lazy"><figcaption>Home: family, next visit, doctor</figcaption></figure>
+<figure><img src="media/app/07-booking.png" alt="Booking dialog" loading="lazy"><figcaption>Book in one dialog, no prices</figcaption></figure>
+<figure><img src="media/app/08-for-whom.png" alt="Who is the booking for" loading="lazy"><figcaption>Book for family members</figcaption></figure>
+<figure><img src="media/app/17-facilities.png" alt="Facilities near you with ratings" loading="lazy"><figcaption>Our ratings next to Google's</figcaption></figure>
+<figure><img src="media/app/12-chat.png" alt="Chat with the doctor" loading="lazy"><figcaption>Chat with the family doctor</figcaption></figure>
+<figure><img src="media/app/15-home-visit.png" alt="Home visit tracking" loading="lazy"><figcaption>Home visit, live from the COT</figcaption></figure>
+<figure><img src="media/app/03-spid.png" alt="Official SPID identity providers" loading="lazy"><figcaption>The real SPID flow</figcaption></figure>
+</div>
+<h2>COT area (care coordination)</h2>
+<div class="wide">
+<figure><img src="media/cot/02-dashboard.png" alt="COT dashboard" loading="lazy"><figcaption>Referrals by deadline, free places, upcoming assessments</figcaption></figure>
+<figure><img src="media/cot/04-uvm.png" alt="UVM assessment and care plan" loading="lazy"><figcaption>Multidimensional assessment and care plan, signed by the team</figcaption></figure>
+</div>
+<footer>© 2026 Rete Medica S.R.L. and Guido Interlandi. All rights reserved. Published with permission as a design portfolio. Names and data in the demos are examples.</footer>
+</div></body></html>

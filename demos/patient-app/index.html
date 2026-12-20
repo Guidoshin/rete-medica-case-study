@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rete Medica">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#faf9fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131f" media="(prefers-color-scheme: dark)">
+<title>Rete Medica · App paziente</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M20%202.5L35%207.5V19C35%2028%2028.5%2034.5%2020%2038C11.5%2034.5%205%2028%205%2019V7.5L20%202.5Z%22%20fill%3D%22%233B4BA8%22/%3E%3Cpath%20d%3D%22M20%2011L12.5%2024.5H27.5L20%2011Z%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2211%22%20r%3D%223.7%22%20fill%3D%22%23FAFAFF%22/%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2224.5%22%20r%3D%223.7%22%20fill%3D%22%23FAFAFF%22/%3E%3Ccircle%20cx%3D%2227.5%22%20cy%3D%2224.5%22%20r%3D%223.7%22%20fill%3D%22%23FAFAFF%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222.9%22%20fill%3D%22%23FFDBCD%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="App paziente Rete Medica, la stessa app per iPhone, Android e web. Si entra con SPID o CIE, si prenotano visite ed esami per sé o per un familiare, si vedono ricette dematerializzate con codice a barre, referti con valori e andamento, e si scrive al medico di base. Su telefono ha una barra a cinque schede, su desktop un menu laterale.">
+<style>
+@font-face{font-family:Sora;src:url(fonts/sora-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Sora;src:url(fonts/sora-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#faf9fd,#10131f);--card:light-dark(#fff,#191d2d);--ink:light-dark(#1b1b21,#eef0fa);--mut:light-dark(#666672,#a6abc2);--line:light-dark(#e2e6f0,#2c3247);--pri:light-dark(#3b4ba8,#9aa7ff);--onp:light-dark(#fafaff,#10131f);--pc:light-dark(#eef0fb,#232a4d);--ok:light-dark(#0d8a66,#5fd4a8);--okc:light-dark(#e9f7f1,#14322a);--pen:light-dark(#a86a0c,#f1b866);--penc:light-dark(#fbf3e2,#3a2d14);--err:light-dark(#c42f2f,#ff8a8a);--errc:light-dark(#fde6e3,#3d1d1f);--shadow:0 1px 2px rgba(27,38,81,.05),0 8px 24px -12px rgba(27,38,81,.16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}svg{flex-shrink:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 45%,transparent);outline-offset:2px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}.b{font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100%}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:8px;font:700 20px Sora,sans-serif;margin:0 8px 20px}.logo span{color:var(--pri)}
+.nav{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:12px;padding:11px 12px;font-weight:600;color:var(--mut);text-align:left;width:100%}
+.nav[aria-current=page]{background:var(--pc);color:var(--pri)}.nav:hover{background:var(--pc)}
+.side .me{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}
+.main{min-height:100vh;padding:24px 40px 48px;max-width:1180px;width:100%}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top .ttl{flex:1}.top h1{font-size:30px}
+.who{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px 5px 5px;font-weight:600;font-size:14px}
+.bell{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.bell i{position:absolute;top:6px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--err);color:#fff;font:600 11px/18px "IBM Plex Sans";font-style:normal;padding:0 5px}
+.tabs{display:none}
+@media (max-width:1023px){
+ .shell{grid-template-columns:minmax(0,1fr)}.side{display:none}
+ .main{padding:12px 20px 110px;max-width:640px;margin:0 auto}
+ .top h1{font-size:26px}
+ .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(10px + env(safe-area-inset-bottom));justify-content:space-around}
+ .tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:14px;font-size:12px;font-weight:600;color:var(--mut);min-width:60px}
+ .tab[aria-current=page]{background:var(--pc);color:var(--pri)}
+}
+</style>
+<style>
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.lbl{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.row{display:flex;align-items:center;gap:12px}
+.row .grow{flex:1}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:10px 4px;border-radius:12px}
+.item:hover{background:color-mix(in srgb,var(--pc) 60%,transparent)}
+.item+.item{border-top:1px solid var(--line);border-radius:0}
+.ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--pc);color:var(--pri)}
+.ico.ok{background:var(--okc);color:var(--ok)}.ico.pen{background:var(--penc);color:var(--pen)}.ico.err{background:var(--errc);color:var(--err)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--pc);color:var(--pri);font-weight:600;font-size:14px}
+.av.me{background:var(--pri);color:var(--onp)}.av.s{width:28px;height:28px;font-size:12px}.av.l{width:52px;height:52px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--pc);color:var(--pri);white-space:nowrap}
+.chip.ok{background:var(--okc);color:var(--ok)}.chip.pen{background:var(--penc);color:var(--pen)}.chip.err{background:var(--errc);color:var(--err)}.chip.mutd{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;min-height:40px}
+.pill[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onp)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;border:1px solid transparent;background:var(--pri);color:var(--onp);font-weight:600;padding:0 18px;width:100%}
+.btn.out{background:transparent;border-color:var(--mut);color:var(--pri)}.btn.ton{background:var(--pc);color:var(--pri)}.btn.dng{background:var(--err);color:#fff}.btn.txt{background:none;color:var(--pri)}
+.btn.auto{width:auto}a.btn{text-decoration:none}.btns{display:flex;gap:10px}.btns .btn{flex:1}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--pc);color:var(--pri);border-radius:12px;padding:12px 14px;font-size:14px}
+.note.err{background:var(--errc);color:var(--err)}
+.back{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.back h1{font-size:22px}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:14px;font-weight:600}
+.in{min-height:48px;border:1px solid var(--mut);border-radius:10px;background:var(--card);color:var(--ink);padding:10px 14px;font:16px "IBM Plex Sans",sans-serif;width:100%}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 4px}.check input{width:22px;height:22px;accent-color:var(--pri);flex:none;margin-top:2px}
+.sw{appearance:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;border:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.sw:checked{background:var(--pri)}.sw:checked::after{left:21px}
+.sticky{position:sticky;bottom:0;padding:14px 0 6px;background:linear-gradient(transparent,var(--bg) 30%);display:flex;flex-direction:column;gap:10px;margin-top:8px}
+@media (max-width:1023px){.sticky{bottom:84px}}
+.sample{font-size:12px;color:var(--mut);margin-top:24px}
+</style>
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .h{font-size:12px;font-weight:600;color:var(--mut);padding:4px 0}
+.cal button{aspect-ratio:1;max-height:46px;border:0;border-radius:50%;background:none;font-weight:500;color:var(--mut);opacity:.5}
+.cal button.av{opacity:1;background:var(--pc);color:var(--pri);font-weight:600;width:auto;height:auto}
+.cal button.sel{opacity:1;background:var(--pri);color:var(--onp);font-weight:600}
+.cal button:disabled{cursor:default}
+.val{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px;border-radius:10px}
+.val.low{background:var(--errc)}
+.bub{max-width:82%;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.bub.me{margin-left:auto;background:var(--pri);color:var(--onp);border-color:var(--pri)}
+.meta{font-size:12px;color:var(--mut);margin-top:4px}.meta.r{text-align:right}
+.composer{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;background:var(--bg);padding:12px 0}
+@media (max-width:1023px){.composer{bottom:84px}}
+.ov{position:fixed;inset:0;background:rgba(10,18,56,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:1024px){.ov{align-items:center}}
+.sheet{background:var(--card);width:min(560px,100%);border-radius:24px 24px 0 0;padding:16px 20px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+@media (min-width:1024px){.sheet{border-radius:24px}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);align-self:center}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);width:100%;text-align:left}
+.opt[aria-pressed=true]{border:2px solid var(--pri);padding:11px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;z-index:60;background:#14182e;color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 14px 34px rgba(0,0,0,.3);max-width:min(420px,92vw);font-size:14px;animation:up .25s ease}
+@media (min-width:1024px){.toast{bottom:28px}}
+.push{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:55;width:min(420px,94vw);background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(12px);border-radius:22px;padding:14px 16px;box-shadow:0 18px 40px rgba(10,18,56,.28);animation:down .3s ease;display:flex;flex-direction:column;gap:8px}
+@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}@keyframes down{from{opacity:0;transform:translate(-50%,-14px)}}
+.banco{position:fixed;inset:0;z-index:50;background:#fff;color:#14182e;padding:24px;overflow:auto;display:flex;flex-direction:column;gap:18px;align-items:center}
+.banco .box{border:1px solid #e2e6f0;border-radius:20px;padding:20px;width:min(440px,100%);display:flex;flex-direction:column;gap:12px;align-items:center}
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1024px){.login{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero{background:linear-gradient(135deg,#3b4ba8,#0b6fa4);color:#fafaff;padding:56px 28px 40px;display:flex;flex-direction:column;gap:18px;justify-content:flex-end}
+@media (min-width:1024px){.hero{padding:64px;justify-content:center}}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.12}
+.lform{padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center;width:min(480px,100%);margin:0 auto}
+</style>
+<style>
+@media (max-width:1023px){.main{padding-top:calc(12px + env(safe-area-inset-top))}}
+.hero{padding-top:calc(56px + env(safe-area-inset-top))}
+.push{top:calc(12px + env(safe-area-inset-top))}
+.banco{padding-top:calc(24px + env(safe-area-inset-top))}
+.ov{padding-top:env(safe-area-inset-top)}
+html{-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-y:none}
+@media (display-mode:standalone){body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}}
+.install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;background:#14182e;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.35);display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;max-width:460px;margin:0 auto}
+.install b{display:block;font-size:15px;margin-bottom:2px}
+.install .share{display:inline-block;vertical-align:-3px}
+.install button{flex:none;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+</style>
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scrollx{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.scrollx .pill{flex:none}
+.pmap{position:relative;height:190px;border-radius:18px;overflow:hidden;background:#eef2f8;border:1px solid var(--line)}
+.pmap svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2px solid #fff;color:#fff;font:600 12px/1 'IBM Plex Sans';display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.2);background:var(--pri);padding:0}.pin.cdc{background:#3b4ba8}.pin.lab{background:#0d8a66}.pin.dia{background:#0b6fa4}.pin.spe{background:#a86a0c}
+.me-dot{position:absolute;width:14px;height:14px;border-radius:50%;background:#06c;border:3px solid #fff;box-shadow:0 0 0 6px rgba(0,102,204,.2);transform:translate(-50%,-50%)}
+.pcard{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.pnum{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pc);color:var(--pri);display:grid;place-items:center;font-weight:600;font-size:13px}
+.rating{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px;font-size:13px}.rating span{display:inline-flex;align-items:center;gap:5px}
+.rating.big{font-size:15px}.stars{display:inline-flex;gap:1px}.g-ico{width:14px;height:14px}
+.bar{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;font-size:14px}.bar i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i b{display:block;height:100%;background:#f5a524;border-radius:4px}
+.rev{border-top:1px solid var(--line);padding-top:10px}
+.hero-s{padding:40px 28px 28px}.hero-s h1{font-size:clamp(24px,6.4vw,38px)}
+.welcome{display:flex;flex-direction:column;gap:12px}
+.sec-t{font:600 15px Sora,sans-serif;margin-top:6px}
+.soc{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:12px;font:600 16px 'IBM Plex Sans',sans-serif}
+.soc img{width:20px;height:20px}.soc.apple{background:#000;color:#fff;border:0}.soc.apple img{filter:invert(1)}
+.soc.google{background:#fff;color:#1f1f1f;border:1px solid #c7c9d1}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:6px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+.newacc{margin:2px 0 0;text-align:center;font-size:16px}.newacc .linkbtn{font-size:16px}
+.linkbtn{border:0;background:none;color:var(--pri);font-weight:600;padding:0;text-decoration:underline;font-size:inherit}
+.faceov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(10,14,30,.25);backdrop-filter:blur(8px)}
+.facebox{width:170px;height:170px;border-radius:36px;background:rgba(245,245,250,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#14182e;font:600 15px 'IBM Plex Sans';box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.facebox svg{animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{transform:scale(.9);opacity:.7}}
+.facebox.ok svg{animation:none;color:#0d8a66}
+.gate{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;padding-top:16px}
+.verify-card{background:linear-gradient(135deg,#eef0fb,#e6f2fa);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.spid-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;border:0;border-radius:8px;background:#06c;color:#fff;font:600 17px/1 "IBM Plex Sans",sans-serif;padding:0 18px}
+.spid-btn:hover{background:#036}.spid-btn.cie{background:#0053a2}.spid-btn.cie:hover{background:#003d78}.spid-btn.cie img{width:26px;height:28px;object-fit:contain}.spid-btn .spid-ico{display:grid;place-items:center;width:28px;height:28px;border-right:1px solid rgba(255,255,255,.35);padding-right:12px;box-sizing:content-box}.spid-btn img{width:28px;height:28px}
+.cie-btn{border:0;padding:0;background:none;border-radius:8px;overflow:hidden;width:100%;min-height:52px;display:block}.cie-btn img{display:block;width:100%;height:52px;object-fit:cover;object-position:left center;background:#0053a2}
+.idp-list{list-style:none;margin:0;padding:0;background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.idp-list li+li{border-top:1px solid #e9ecf3}
+.idp{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 16px;border:0;background:#fff;color:#5a5f78;justify-content:space-between}
+.idp img{height:26px;width:auto;max-width:200px}.idp:hover{background:#f4f7fc}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.spid-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:18px 0 6px;font-size:14px;font-weight:600}.spid-links a{color:#06c}
+.spid-foot{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--mut);margin-top:8px}.spid-foot img{width:16px;height:16px;filter:invert(27%) sepia(96%) saturate(2400%) hue-rotate(201deg)}
+.redir-logo{width:100%;display:grid;place-items:center;min-height:96px;background:#fff}.redir-logo img{max-height:40px;max-width:220px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:12px 14px}.steps li span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pc);color:var(--pri);display:grid;place-items:center;font-weight:600;font-size:14px}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--pc);border-top-color:#06c;animation:rot .9s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+<style>
+/* allineamento Figma Area Paziente (Mobile) */
+.hh{background:linear-gradient(135deg,#3b4ba8,#0b6fa4);color:#fafaff;margin:calc(-12px - env(safe-area-inset-top)) -20px 0;padding:calc(30px + env(safe-area-inset-top)) 20px 58px;border-radius:0 0 30px 30px}
+.hh h1{font-size:28px;color:#fff}.hav{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font:600 16px 'IBM Plex Sans'}
+.hsearch{position:relative;margin:-30px 0 0;width:100%;display:flex;align-items:center;gap:12px;min-height:54px;padding:0 18px;border:0;border-radius:14px;background:#4353b5;color:#fff;font:600 16px 'IBM Plex Sans';box-shadow:0 10px 24px -10px rgba(27,38,81,.55)}
+@media (min-width:1024px){.hh{margin:0;border-radius:24px;padding:28px 28px 58px}.hsearch{width:calc(100% - 40px);margin:-30px 20px 0}}
+.fav{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}.av.soft{background:var(--pc);color:var(--pri)}.av.dash{background:none;border:1.5px dashed var(--mut);color:var(--pri)}
+.av.s2{width:36px;height:36px;font-size:13px;background:var(--pc);color:var(--pri)}
+.ico.sq{border-radius:12px}.ico.bl{background:#e4f1fb;color:#0b6fa4}
+.vbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.conf{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;color:var(--ink)}.tile svg{color:var(--pri);margin-bottom:10px}
+.hcard{display:flex;align-items:center;gap:14px;width:100%;border:0;background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);text-align:left;color:var(--ink)}.hcard b{display:block}
+.ptitle{display:flex;align-items:flex-start;gap:12px;margin:6px 0 18px}.ptitle h1{font-size:28px}
+.seg{display:flex;gap:8px}.seg button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}.seg button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onp)}
+.indic{background:var(--pc);border:1px solid color-mix(in srgb,var(--pri) 25%,transparent);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.btn.sm2,.pill.sm2{min-height:38px;font-size:14px;padding:0 14px}
+.sorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sorts button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 4px;font-size:13px;font-weight:600;color:var(--ink)}.sorts button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onp)}
+.ocard{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;width:100%;color:var(--ink)}
+.dcard{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}.round.sm3{width:36px;height:36px;border:0;background:none;color:var(--mut)}
+.ov.c{align-items:center;padding:20px}.dlg{background:var(--card);border-radius:24px;width:min(440px,100%);padding:22px;display:flex;flex-direction:column;gap:14px;max-height:88vh;overflow:auto;box-shadow:0 30px 60px rgba(10,18,56,.3)}
+.x{border:0;background:none;color:var(--mut);width:36px;height:36px;display:grid;place-items:center;margin:-6px -8px 0 0}
+.linkb{border:0;background:none;color:var(--pri);font-weight:600;padding:0;font-size:14px}
+.perbox{display:flex;align-items:center;gap:12px;background:var(--pc);border-radius:14px;padding:12px}
+.tick{display:flex;flex-direction:column;gap:2px;border-top:1px dashed var(--line);padding-top:12px}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--mut);flex:none}.opt[aria-pressed=true] .radio{border:6px solid var(--pri)}.opt[aria-pressed=true]{background:var(--pc)}
+.crumb{border:0;background:none;color:var(--pri);font-weight:600;display:inline-flex;align-items:center;gap:2px;padding:4px 0;font-size:14px}
+.note.warn{background:var(--penc);color:var(--pen)}
+.chead{display:flex;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}.ok-dot{width:8px;height:8px;border-radius:50%;background:#12a26b;display:inline-block}
+.cm{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.cm.r{align-items:flex-end}.cmeta{font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.cb{max-width:82%;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--line) 55%,var(--card));font-size:17px;line-height:1.45}.cb.me{background:var(--pc);color:var(--pri)}
+.composer{gap:10px;padding:12px 0}.composer .in{border-radius:12px;min-height:50px}.up{color:var(--pri);cursor:pointer;display:grid;place-items:center;width:40px;flex:none}.send{width:50px;height:50px;border-radius:12px;border:0;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.acard{display:flex;gap:14px;align-items:flex-start;width:100%;border:0;background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);text-align:left;color:var(--ink)}.acard.read{opacity:.62}.udot{width:9px;height:9px;border-radius:50%;background:var(--pri);flex:none;margin-top:6px}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}.tl li{display:flex;gap:14px;align-items:flex-start}.tl li i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--pri);flex:none;margin-top:2px}.tl li.done i{background:var(--pri)}.tl li div{display:flex;flex-direction:column}
+.tab{position:relative}.badge{position:absolute;top:0;right:12px;min-width:18px;height:18px;border-radius:9px;background:var(--err);color:#fff;font:600 11px/18px 'IBM Plex Sans';font-style:normal;padding:0 5px}.nav .badge{position:static;margin-left:auto}
+.onb{min-height:100vh;max-width:520px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.onb-art{position:relative;height:min(46vh,340px);border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#3b4ba8,#0b6fa4);display:grid;place-items:center}
+.onb-art .c1,.onb-art .c2{position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}.onb-art .c1{width:60%;aspect-ratio:1;right:-10%;top:-12%}.onb-art .c2{width:36%;aspect-ratio:1;left:-8%;bottom:-14%}
+.onb-card{position:relative;background:#fff;color:#14182e;border-radius:16px;padding:16px 18px;width:74%;display:flex;flex-direction:column;gap:6px}
+.onb h1{font-size:30px}.dots{display:flex;gap:6px;margin-top:auto}.dots i{width:8px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{width:24px;background:var(--pri)}
+.push{border:0;color:var(--ink);text-align:left;cursor:pointer;align-items:flex-start}
+.me{color:var(--ink)}
+.hcard .grow,.acard .grow,.tile .grow{flex:1}
+@media (min-width:1024px){.main{max-width:860px}}
+</style>
+<div id="app"></div>
+<div id="layer"></div>
+<script>
+{
+const I={home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',chevD:'<path d="m6 9 6 6 6-6"/>',chevR:'<path d="m9 18 6-6-6-6"/>',chevL:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',plus:'<path d="M12 5v14M5 12h14"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',check:'<path d="M20 6 9 17l-5-5"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',trend:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',clip:'<path d="m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>',send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',face:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',steth:'<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',video:'<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>',upload:'<path d="M12 3v13M7 8l5-5 5 5M5 21h14"/>',star:'<path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+let MK=0;const markSvg=()=>{const id='lg'+(++MK);return '<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="5" y1="2.5" x2="40" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#3B4BA8"/><stop offset="1" stop-color="#0B6FA4"/></linearGradient></defs><path d="M20 2.5L35 7.5V19C35 28 28.5 34.5 20 38C11.5 34.5 5 28 5 19V7.5L20 2.5Z" fill="url(#'+id+')"/><path d="M20 11L12.5 24.5H27.5L20 11Z" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="20" cy="11" r="3.7" fill="#FAFAFF"/><circle cx="12.5" cy="24.5" r="3.7" fill="#FAFAFF"/><circle cx="27.5" cy="24.5" r="3.7" fill="#FAFAFF"/><circle cx="20" cy="20" r="2.9" fill="#FFDBCD"/></svg>'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+const dlabel=d=>{const g=GIORNI[d.getDay()];return g[0].toUpperCase()+g.slice(1)+' '+d.getDate()+' '+MESI[d.getMonth()]+(d.getFullYear()!==2026?' '+d.getFullYear():'')};
+const OGGI=new Date(2026,11,16);
+
+const S={place:'cdc1',sf:{tipo:'all',acc:true,sort:'dist',q:'',mode:'list'},auth:'out',step:'a1',verified:true,lastUser:{n:'Marco Rossi',s:'Marco',i:'MR',verified:true},cons:{priv:false,dati:false,notif:true},bio:true,who:'all',tab:'home',view:null,salTab:'ricette',preTab:'cerca',pf:'all',
+ people:{me:{n:'Marco Rossi',s:'Io',i:'MR',rel:'Il tuo profilo',st:'Attiva'},luca:{n:'Luca Rossi',s:'Luca',i:'LR',rel:'Figlio · 8 anni',tag:'Genitore',st:'Attiva',cf:'RSSLCU18A12Z999J',exp:'fino ai 18 anni',perm:{pren:true,ric:true,ref:true,msg:true}},gio:{n:'Giovanni Rossi',s:'Giovanni',i:'GR',rel:'Nonno · 84 anni',tag:'Delega attiva',st:'Attiva',cf:'RSSGNN42B10Z999K',exp:'31 dicembre 2027',perm:{pren:true,ric:true,ref:true,msg:true}},anna:{n:'Anna Bianchi',s:'Anna',i:'AB',rel:'Persona assistita',st:'Da confermare',exp:'—',perm:{pren:true,ric:false,ref:false,msg:false}}},
+ services:[{id:'lip',n:'Profilo lipidico (prelievo)',d:[1,2,3,4,5],sub:'Tutti i giorni, 7:30–10:00',ind:true,rx:'1908A4000001245',at:['cdc1','lab1'],k:'colesterolo analisi sangue'},
+ {id:'emo',n:'Emocromo completo',d:[1,2,3,4,5,6],sub:'Prelievo, tutti i giorni 7:30–10:00',at:['lab1','cdc1','cdc2','cdc3','cdc4'],k:'emocromo analisi sangue prelievo esami laboratorio'},
+ {id:'ped',n:'Visita pediatrica',d:[1,3],sub:'Pediatra · lunedì e mercoledì',at:['cdc1','cdc2'],k:'pediatra pediatria bambino bambini'},
+ {id:'mmg',n:'Visita con il medico di base',d:[1,4],sub:'Dr.ssa Giulia Ferri · lunedì e giovedì',at:['cdc1'],k:'medico di famiglia generale'},
+ {id:'pre',n:'Prelievo del sangue',d:[1,2,3,4,5],sub:'Tutti i giorni, 7:30–10:00',at:['cdc1','cdc2','cdc3','cdc4','lab1'],k:'analisi sangue esami laboratorio emocromo'},
+ {id:'ecg',n:'Elettrocardiogramma',d:[2,4],sub:'Martedì e giovedì',at:['cdc1','spe1'],k:'ecg cuore cardiologo'},
+ {id:'car',n:'Visita cardiologica',d:[2,4],sub:'Martedì e giovedì',at:['cdc1','spe1'],k:'cardiologo cardiologia cuore'},
+ {id:'derm',n:'Visita dermatologica',d:[1,3],sub:'Dermatologo · lunedì e mercoledì',at:['spe2','cdc4'],k:'dermatologia dermatologo pelle nei mappatura acne'},
+ {id:'ocu',n:'Visita oculistica',d:[3],sub:'Mercoledì',at:['cdc1','spe2'],k:'oculista oculistica occhi vista'},
+ {id:'ort',n:'Visita ortopedica',d:[2,5],sub:'Martedì e venerdì',at:['spe2'],k:'ortopedico ortopedia ossa schiena ginocchio'},
+ {id:'gin',n:'Visita ginecologica',d:[3],sub:'Mercoledì, consultorio',at:['cdc2'],k:'ginecologo ginecologia consultorio pap test'},
+ {id:'eco',n:'Ecografia dell’addome',d:[1,2,3,4,5],sub:'Dal lunedì al venerdì',at:['dia1','dia2','cdc4'],k:'ecografia eco addome'},
+ {id:'rx',n:'Radiografia del torace',d:[1,2,3,4,5],sub:'Dal lunedì al venerdì',at:['dia1','cdc4'],k:'radiografia rx lastra torace raggi'},
+ {id:'vac',n:'Vaccinazione',d:[1],sub:'Lunedì, ambulatorio pediatrico',at:['cdc1','cdc2'],k:'vaccino vaccinazioni antinfluenzale'}],
+ bookings:[{id:'b1',who:'me',svc:'mmg',place:'cdc1',date:new Date(2026,11,17,10,30),st:'Da confermare',code:'PR-4Q8T2',room:'Ambulatorio 1',doc:'Dr.ssa Giulia Ferri · Medico di base',video:true},{id:'b2',who:'gio',svc:'emo',place:'lab1',date:new Date(2026,11,19,8,30),st:'Confermata',code:'PR-7K3M9',room:'Punto prelievi',note:'Porta la tessera sanitaria di Giovanni e la delega.'},{id:'b3',who:'luca',svc:'ped',place:'cdc1',date:new Date(2026,11,21,16,0),st:'Da confermare',code:'PR-2H6W1',room:'Ambulatorio 2',note:'Luca deve essere accompagnato da un genitore.'},{id:'b4',who:'me',svc:'car',place:'spe1',date:new Date(2027,0,12,10,30),st:'Confermata',code:'PR-9D2L5',room:'Ambulatorio 3',doc:'Cardiologia'},{id:'b0',who:'me',svc:'pre',place:'cdc1',date:new Date(2026,11,12,8,0),st:'Eseguita',code:'PR-1A9C4',room:'Punto prelievi'}],
+ rx:[{nre:'1908A4000001245',who:'me',typ:'Specialistica',t:'Profilo lipidico',items:['Colesterolo totale, HDL, LDL e trigliceridi','Glicemia'],pr:'P',by:'Dr.ssa Giulia Ferri',dt:'16 dicembre 2026',st:'Da prenotare',svc:'lip'},{nre:'1908A4000001198',who:'me',typ:'Farmaceutica',t:'Ramipril 5 mg',items:['Ramipril 5 mg, 28 compresse'],by:'Dr.ssa Giulia Ferri',dt:'2 dicembre 2026',st:'In farmacia'},{nre:'1908A4000001211',who:'gio',typ:'Specialistica',t:'Emocromo completo',items:['Emocromo con formula'],pr:'D',by:'Dr.ssa Giulia Ferri',dt:'9 dicembre 2026',st:'Prenotata',svc:'emo'},{nre:'1908A4000000987',who:'luca',typ:'Farmaceutica',t:'Amoxicillina sospensione',items:['Amoxicillina sospensione orale'],by:'Dr. Paolo Longo',dt:'14 novembre 2026',st:'Utilizzata'}],
+ refs:[{id:'r1',who:'me',f:'Analisi del sangue.pdf',k:'Referto',t:'Analisi del sangue',dt:'12 dicembre 2026',src:'Laboratorio Casa della Comunità',st:'1 valore fuori range',sc:'err',share:true,line:'Colesterolo LDL: 142 mg/dL · Rif. sotto 115',note:'Il colesterolo LDL è in lieve aumento. Ti consiglio un profilo lipidico di controllo e una visita cardiologica. Continua il ramipril come sempre.',vals:[['Emoglobina','14,2','g/dL','13,0–17,5'],['Globuli bianchi','6,8','×10³/µL','4,0–10,0'],['Colesterolo LDL','142','mg/dL','sotto 115',1],['Colesterolo HDL','51','mg/dL','sopra 40']]},{id:'r2',who:'me',f:'Elettrocardiogramma.pdf',k:'Esame',t:'Elettrocardiogramma',dt:'17 dicembre 2026',src:'Centro Cardiologico Via Etnea',st:'Nella norma',sc:'ok',share:true,note:'Tracciato nella norma.',vals:[['Frequenza cardiaca','68','bpm','60–100']]},{id:'r3',who:'me',f:'Cartella clinica 2026.pdf',k:'Cartella',t:'Cartella clinica 2026',dt:'28 settembre 2026',src:'Documento del tuo medico',st:'',sc:'',doc:1},{id:'r4',who:'me',f:'Terapia ramipril.pdf',k:'Prescrizione',t:'Terapia ramipril',dt:'2 dicembre 2026',src:'Documento del tuo medico',st:'',sc:'',rx:'1908A4000001198'},{id:'r5',who:'me',f:'Ricetta profilo lipidico.pdf',k:'Prescrizione',t:'Ricetta profilo lipidico',dt:'16 dicembre 2026',src:'Da prenotare · priorità P',st:'',sc:'',rx:'1908A4000001245'},{id:'r6',who:'gio',f:'ECG Giovanni.pdf',k:'Esame',t:'Elettrocardiogramma',dt:'9 dicembre 2026',src:'Ambulatorio cardiologico',st:'Nella norma',sc:'ok',share:true,note:'Tracciato nella norma.',vals:[['Frequenza cardiaca','72','bpm','60–100']]}],
+ convs:[{id:'c1',who:'me',doc:'Dr.ssa Giulia Ferri',ini:'GF',unread:true,msgs:[{me:true,t:'Buongiorno dottoressa, ho misurato la pressione stamattina: 145/92.',time:'09:12'},{me:false,t:'Buongiorno Marco, grazie. Continui la terapia e la rimisuri stasera.',time:'09:20'},{me:true,t:'Perfetto. Ho caricato anche l’ECG fatto ieri.',at:'Elettrocardiogramma.pdf',time:'09:24'}]},{id:'c2',who:'gio',doc:'Dr.ssa Giulia Ferri',ini:'GF',msgs:[{me:false,t:'Ho visto l’elettrocardiogramma di Giovanni: è nella norma.',time:'Ieri'}]},{id:'c3',who:'luca',doc:'Dr. Paolo Longo',ini:'PL',msgs:[{me:true,t:'Luca ha ancora un po’ di tosse, è normale?',time:'9 dic'},{me:false,t:'Sì, può durare qualche giorno. Se arriva la febbre mi scriva.',time:'9 dic'}]}],
+ avvisi:[{id:'n0',t:'Visita a domicilio per Giovanni',s:'Oggi tra le 9:30 e le 10:30. L’infermiera Chiara Leone è in arrivo.',when:'Oggi, 08:15',ic:'home',c:'ok',go:['dom','gio'],unread:true},{id:'n2',t:'Nuovo esame disponibile',s:'L’elettrocardiogramma del 17 dicembre è stato caricato.',when:'Oggi, 08:40',ic:'file',c:'',go:['referto','r2'],unread:true},{id:'n6',t:'La Dott.ssa Ferri ti ha scritto',s:'Colesterolo LDL in lieve aumento: ti consiglia un profilo lipidico.',when:'Ieri, 18:05',ic:'msg',c:'',go:['referto','r1'],unread:true},{id:'n1',t:'Promemoria visita',s:'Visita con la Dr.ssa Ferri il 17 dicembre alle 10:30. Confermi?',when:'Ieri',ic:'cal',c:'',go:['booking','b1']},{id:'n3',t:'Terapia aggiornata',s:'Ramipril 5 mg, una compressa al mattino.',when:'2 dic',ic:'pill',c:'ok',go:['ricetta','1908A4000001198']},{id:'n5',t:'Anna Bianchi ti ha chiesto di gestire la sua salute',s:'Conferma la delega',when:'9 dic',ic:'users',c:'',go:['fam','anna']}],
+ notif:{pren:true,ric:true,ref:true,msg:true,dom:false,email:true},
+ book:null,pushShown:false,esTab:'cerca',esSort:'dist',placeF:null,showAll:false,chatId:'c1',refF:'Tutti',ter:{taken:true},onb:null,bk:null,domDone:false};
+const P=k=>S.people[k];
+const svc=id=>S.services.find(s=>s.id===id);
+const fmtNre=n=>n.slice(0,5)+' '+n.slice(5);
+const stc=s=>({'Da confermare':'pen','Confermata':'ok','Eseguita':'','Disdetta':'mutd','Da prenotare':'pen','In farmacia':'','Prenotata':'ok','Utilizzata':'mutd','Attiva':'ok','In attesa di conferma':'pen'}[s]??'');
+const chip=(t,c)=>`<span class="chip ${c??stc(t)}">${esc(t)}</span>`;
+const av=(k,cls='')=>`<span class="av ${k==='me'?'me':''} ${cls}">${P(k).i}</span>`;
+const forWho=arr=>arr.filter(x=>S.who==='all'||x.who===S.who);
+const unread=()=>S.verified?S.avvisi.filter(a=>a.unread).length:0;
+
+function barcode(str,h=64){let bits='';for(const ch of str){const c=ch.charCodeAt(0);bits+=((c*2654435761>>>0)%2048).toString(2).padStart(11,'1')}bits='11010010000'+bits+'1100011101011';let x=0,out='';const u=1.6;for(let i=0;i<bits.length;i++){if(bits[i]==='1'){let w=1;while(bits[i+w]==='1'&&w<4)w++;out+=`<rect x="${x}" y="0" width="${w*u}" height="${h}"/>`;x+=w*u;i+=w-1}else x+=u}return `<svg viewBox="0 0 ${x} ${h}" width="100%" height="${h}" preserveAspectRatio="none" fill="#14182e" role="img" aria-label="Codice a barre ${esc(str)}">${out}</svg>`}
+
+function header(title,sub,opt={}){const w=S.who;const wl=w==='all'?'Tutti':P(w).s;
+ return `<div class="top"><div class="ttl">${sub?`<div class="mut sm">${esc(sub)}</div>`:''}<h1>${esc(title)}</h1></div>${opt.nowho?'':`<button class="who" data-act="who" aria-label="Per chi stai guardando: ${esc(wl)}">${w==='all'?'<span class="av s">TU</span>':av(w,'s')}${esc(wl)}${ic('chevD',16)}</button>`}<button class="bell" data-go="avvisi" aria-label="Avvisi, ${unread()} non letti">${ic('bell')}${unread()?`<i>${unread()}</i>`:''}</button></div>`}
+function back(title,to){return `<div class="back"><button class="round" data-back="${to||''}" aria-label="Indietro">${ic('chevL')}</button><h1>${esc(title)}</h1></div>`}
+const item=(left,title,sub,right,attrs='')=>`<button class="item" ${attrs}>${left||''}<span class="grow" style="flex:1"><span class="b" style="display:block">${title}</span>${sub?`<span class="mut sm" style="display:block">${sub}</span>`:''}</span>${right??ic('chevR',18)}</button>`;
+const icon=(n,c='')=>`<span class="ico ${c}">${ic(n)}</span>`;
+
+// ---------- ACCESSO
+const IDPS=[['arubaid','Aruba ID'],['etnaid','EtnaID'],['infocamereid','ID InfoCamere'],['infocertid','InfoCert ID'],['intesigroupspid','Intesi Group SPID'],['lepidaid','Lepida ID'],['namirialid','Namirial ID'],['posteid','Poste ID'],['sielteid','Sielte ID'],['spiditalia','SpidItalia'],['teamsystemid','TeamSystem ID'],['timid','TIM id']];
+let IDP_ORDER=null;
+const spidBtn=`<button class="spid-btn" data-act="spid"><span class="spid-ico"><img src="idp/spid-ico-circle-bb.svg" alt=""></span><span>Entra con SPID</span></button>`;
+const cieBtn=`<button class="spid-btn cie" data-act="cie"><span class="spid-ico"><img src="idp/Logo_CIE_ID.svg" alt=""></span><span>Entra con CIE</span></button>`;
+function vAccesso(){
+ if(S.step==='a1'){const lu=S.lastUser;return `<div class="login"><div class="hero hero-s"><div class="logo" style="color:#fff;margin:0"><span style="display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fafaff">${markSvg()}</span>Rete<span style="color:#cfd6ff">Medica</span></div><h1>La tua salute e quella della tua famiglia, in un’app.</h1></div>
+ <div class="lform">
+ ${lu?`<div class="card welcome"><div class="row">${`<span class="av l me">${lu.i}</span>`}<span class="grow"><span class="mut sm" style="display:block">Bentornato</span><b style="font-size:18px">${esc(lu.n)}</b></span></div><button class="btn" data-act="faceid">${ic('face',20)}Accedi con Face ID</button><button class="btn txt" data-act="notme" style="min-height:36px">Non sei tu? Usa un altro account</button></div>`:''}
+ ${lu?`<p class="newacc">Nuovo su Rete Medica? <button class="linkbtn" data-act="signup">Registrati</button></p>`:`<button class="btn" data-act="signup">Registrati</button>`}
+ <div class="or"><span>oppure entra con la tua identità digitale</span></div>
+ ${spidBtn}${cieBtn}
+ <p class="xs mut" style="margin:0;text-align:center">Con SPID o CIE vedi subito ricette, referti e messaggi del tuo medico. <a href="https://www.spid.gov.it/cos-e-spid/come-attivare-spid/" target="_blank" rel="noopener">Non hai SPID?</a></p></div></div>`}
+ if(S.step==='a0m')return `<div class="main" style="margin:0 auto">${back('Registrati','a1')}<div class="stack"><p class="mut" style="margin:0">Crea il tuo account in un minuto. Poi aggiungi il codice fiscale per prenotare nella tua Casa della Comunità.</p>
+ <button class="soc apple" data-act="social" data-prov="apple"><img src="idp/social-apple.svg" alt="">Continua con Apple</button>
+ <button class="soc google" data-act="social" data-prov="google"><img src="idp/social-google.svg" alt="">Continua con Google</button>
+ <button class="btn out" data-act="signupEmail">${ic('msg',18).replace(I.msg,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')}Continua con l’email</button>
+ <p class="xs mut" style="margin:4px 0 0;text-align:center">Hai SPID o CIE? <button class="linkbtn" data-back="a1">Entra direttamente</button> e vedi subito ricette e referti.</p></div></div>`;
+ if(S.step==='a0s')return `<div class="main" style="margin:0 auto">${back('Continua con '+(S.prov==='apple'?'Apple':'Google'),'a0m')}<div class="stack" style="align-items:center;text-align:center;padding-top:30px"><div class="card redir-logo"><img src="idp/social-${S.prov}.svg" alt="" style="height:40px"></div><h2 style="font-size:20px">Collegamento a ${S.prov==='apple'?'Apple':'Google'}…</h2><div class="spin"></div><p class="mut sm" style="margin:0">Confermi nella finestra di ${S.prov==='apple'?'Apple, con Face ID':'Google'}. Rete Medica riceve solo nome ed email.</p></div></div>`;
+ if(S.step==='a0'){const f=S.su;return `<div class="main" style="margin:0 auto">${back('Crea il tuo account','a0m')}<form class="stack" id="signup" novalidate>
+ ${f.via!=='email'?`<div class="note">${`<img src="idp/social-${f.via}.svg" alt="" style="width:18px;height:18px">`}<span>Collegato con ${f.via==='apple'?'Apple':'Google'}. Controlla i dati e aggiungi il codice fiscale.</span></div>`:''}
+ <div class="field"><label for="su-n">Nome</label><input class="in" id="su-n" value="${esc(f.n)}" autocomplete="given-name" required></div>
+ <div class="field"><label for="su-c">Cognome</label><input class="in" id="su-c" value="${esc(f.c)}" autocomplete="family-name" required></div>
+ <div class="field"><label for="su-e">Email</label><input class="in" id="su-e" type="email" value="${esc(f.e)}" autocomplete="email" ${f.via!=='email'?'readonly':''} required></div>
+ ${f.via==='email'?`<div class="field"><label for="su-p">Password</label><input class="in" id="su-p" type="password" autocomplete="new-password" placeholder="Almeno 8 caratteri" required></div>`:''}
+ <div class="field"><label for="su-cf">Codice fiscale</label><input class="in mono" id="su-cf" value="${esc(f.cf)}" maxlength="16" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase" required><span class="xs mut">Lo trovi sulla tessera sanitaria. Ci serve per collegare le prenotazioni alla tua Casa della Comunità. <button type="button" class="linkbtn" data-act="demoCf">Usa dati di esempio</button></span></div>
+ <label class="check"><input type="checkbox" id="su-priv" ${f.priv?'checked':''}><span>Ho letto l’<a href="https://www.retemedicaitalia.it/privacy" target="_blank" rel="noopener">informativa privacy</a> e i termini del servizio</span></label>
+ <div class="note">${ic('lock',18)}<span>Con questo account prenoti e gestisci i tuoi appuntamenti. Per vedere ricette, referti e scrivere al medico ti chiederemo SPID o CIE una sola volta.</span></div>
+ <p id="su-err" class="sm" style="color:var(--err);margin:0" role="alert"></p>
+ <div class="sticky"><button class="btn">Crea account</button></div></form></div>`}
+ if(S.step==='a0c')return `<div class="main" style="margin:0 auto">${back('Conferma l’email','a0')}<form class="stack" id="su-code"><p class="mut" style="margin:0">Abbiamo inviato un codice di 6 cifre a <b>${esc(S.su.e)}</b>.</p>
+ <div class="field"><label for="code">Codice</label><input class="in mono" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" style="letter-spacing:.4em;font-size:22px;text-align:center"></div>
+ <p id="code-err" class="sm" style="color:var(--err);margin:0" role="alert"></p><button type="button" class="btn txt" data-act="demoCode">Inserisci il codice di esempio</button><div class="sticky"><button class="btn">Conferma</button></div></form></div>`;
+ if(S.step==='a2'){if(!IDP_ORDER)IDP_ORDER=IDPS.slice().sort(()=>Math.random()-.5);
+  return `<div class="main" style="margin:0 auto">${back('Entra con SPID','a1')}<p class="mut" style="margin-top:0">Scegli il gestore con cui hai attivato la tua identità SPID.</p>
+  <ul class="idp-list" role="list">${IDP_ORDER.map(([k,n])=>`<li><button class="idp" data-idp="${k}"><img src="idp/spid-idp-${k}.svg" alt="${n}"><span class="sr">${n}</span>${ic('chevR',18)}</button></li>`).join('')}</ul>
+  <div class="spid-links"><a href="https://www.spid.gov.it" target="_blank" rel="noopener">Maggiori informazioni</a><a href="https://www.spid.gov.it/cos-e-spid/come-attivare-spid/" target="_blank" rel="noopener">Non hai SPID?</a><a href="https://www.spid.gov.it/serve-aiuto" target="_blank" rel="noopener">Serve aiuto?</a></div>
+  <div class="spid-foot"><img src="idp/spid-ico-circle-bb.svg" alt="">sp:id · Sistema Pubblico di Identità Digitale</div></div>`}
+ if(S.step==='a2c')return `<div class="main" style="margin:0 auto">${back('Entra con CIE','a1')}<p class="mut" style="margin-top:0">Scegli come usare la tua Carta d’Identità Elettronica.</p>
+  <div class="stack"><button class="opt" data-cie="app"><img src="idp/Logo_CIE_ID.svg" alt="" style="width:40px;height:40px"><span class="grow" style="flex:1"><b style="display:block">Con l’app CieID</b><span class="mut sm">Consigliato se hai già attivato CieID su questo telefono</span></span>${ic('chevR',18)}</button>
+  <button class="opt" data-cie="nfc"><span class="ico">${ic('pill',20).replace(I.pill,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M7 11h10"/>')}</span><span class="grow" style="flex:1"><b style="display:block">Con la carta e il PIN</b><span class="mut sm">Appoggi la CIE sul retro dell’iPhone e inserisci il PIN della carta</span></span>${ic('chevR',18)}</button></div>
+  <div class="spid-links"><a href="https://www.cartaidentita.interno.gov.it/" target="_blank" rel="noopener">Cos’è la CIE</a><a href="https://www.cartaidentita.interno.gov.it/info-utili/codici-di-sicurezza-pin-e-puk/" target="_blank" rel="noopener">Non ricordi il PIN?</a></div></div>`;
+ if(S.step==='a2r'){const r=S.redir;const busy=r.busy;
+  return `<div class="main" style="margin:0 auto">${back(r.cie?'Entra con CIE':'Entra con SPID',r.cie?'a2c':'a2')}<div class="stack" style="align-items:center;text-align:center">
+  <div class="card redir-logo"><img src="${r.logo}" alt="${esc(r.name)}"></div>
+  <h2 style="font-size:20px">${busy?`Accesso in corso con ${esc(r.name)}…`:`Continua con ${esc(r.name)}`}</h2>
+  ${busy?'<div class="spin" aria-hidden="true"></div><p class="mut sm" style="margin:0">Completa l’accesso nella pagina del gestore, poi torni qui da solo.</p>':`<ol class="steps">${(r.cie?(r.how==='nfc'?['Si apre la schermata sicura di CieID','Appoggi la carta sul retro dell’iPhone e inserisci il PIN','Torni in Rete Medica, già riconosciuto']:['Si apre l’app CieID','Confermi con il codice o con Face ID','Torni in Rete Medica, già riconosciuto']):['Si apre la pagina sicura di '+r.name+' nel browser del telefono','Accedi con le tue credenziali e confermi con la notifica sull’app del gestore o con il codice SMS','Autorizzi l’invio di nome, cognome, codice fiscale e email a Rete Medica, poi torni qui']).map((t,i)=>`<li><span>${i+1}</span>${esc(t)}</li>`).join('')}</ol>
+  <div class="note" style="text-align:left">${ic('lock',18)}<span>Le credenziali le inserisci solo nella pagina del gestore. Rete Medica non vede e non salva la tua password.</span></div>`}
+  <div class="sticky" style="width:100%">${busy?'<button class="btn out" data-act="cancelRedir">Annulla</button>':`<button class="btn" data-act="goRedir">Continua con ${esc(r.name)}</button><button class="btn txt" data-back="${r.cie?'a2c':'a2'}">Scegli un altro ${r.cie?'modo':'gestore'}</button>`}</div></div></div>`}
+ if(S.step==='a3')return `<div class="main" style="margin:0 auto">${back('Prima di iniziare','a1')}<div class="stack"><h2 style="font-size:20px">Ciao Marco, ti abbiamo riconosciuto.</h2><p class="mut" style="margin:0">Per usare l’app serve il tuo consenso. Le scelte facoltative si cambiano quando vuoi da Profilo.</p>
+ <div class="card"><label class="check"><input type="checkbox" data-cons="priv" ${S.cons.priv?'checked':''}><span><b>Ho letto l’informativa privacy</b><br><span class="mut sm">Obbligatorio</span></span></label><label class="check"><input type="checkbox" data-cons="dati" ${S.cons.dati?'checked':''}><span><b>Trattamento dei dati per la mia Casa della Comunità</b><br><span class="mut sm">Obbligatorio · prenotazioni, ricette, referti, messaggi</span></span></label><label class="check"><input type="checkbox" data-cons="notif" ${S.cons.notif?'checked':''}><span><b>Notifiche sul telefono</b><br><span class="mut sm">Facoltativo · senza dati sanitari nel testo</span></span></label></div>
+ <div class="sticky"><button class="btn" data-act="cons" ${S.cons.priv&&S.cons.dati?'':'disabled style="opacity:.45"'}>Accetto e continuo</button></div></div></div>`;
+ if(S.step==='a4')return `<div class="main" style="margin:0 auto">${back('Quasi fatto','a3')}<div class="stack"><div class="card"><div class="lbl">LA TUA RETE DI CURA</div>${item(icon('home'),'Casa della Comunità Catania Centro','Ti è assegnata per residenza','')}${item('<span class="av">GF</span>','Dr.ssa Giulia Ferri','Il tuo medico di base','')}</div>
+ <div class="card"><label class="row" style="padding:8px 0">${icon('face')}<span class="grow"><b>Entra con Face ID o impronta</b><br><span class="mut sm">Al posto di SPID dopo il primo accesso</span></span><input type="checkbox" class="sw" data-sw="bio" ${S.bio?'checked':''} aria-label="Sblocco biometrico"></label><label class="row" style="padding:8px 0">${icon('bell')}<span class="grow"><b>Notifiche</b><br><span class="mut sm">Conferme, promemoria, ricette, referti</span></span><input type="checkbox" class="sw" data-sw="cnotif" ${S.cons.notif?'checked':''} aria-label="Notifiche"></label></div>
+ <p class="mut sm">Prenoti anche per un figlio, un genitore o una persona che assisti? Li aggiungi da Profilo, quando vuoi.</p><div class="sticky"><button class="btn" data-act="enter">Vai alla Home</button></div></div></div>`;
+}
+
+const PLACES=[
+ {id:'cdc1',n:'Casa della Comunità Catania Centro',t:'cdc',hub:true,acc:true,km:0.8,addr:'Via Santa Maria della Catena 12',orari:'Lun–ven 8–20 · sab 8–14',serv:['Medico di base','Prelievi','Vaccinazioni','Cardiologia','Infermiere di famiglia'],first:'Domani',rm:[4.8,126],g:[4.5,214],asp:{attesa:4.6,gentilezza:4.9,pulizia:4.8,chiarezza:4.7},x:47,y:52},
+ {id:'cdc2',n:'Casa della Comunità Librino',t:'cdc',hub:false,acc:true,km:3.9,addr:'Viale Moncada 41',orari:'Lun–ven 8–20',serv:['Medico di base','Prelievi','Pediatria'],first:'Lunedì 21',rm:[4.6,48],g:[4.2,97],asp:{attesa:4.3,gentilezza:4.8,pulizia:4.6,chiarezza:4.5},x:22,y:80},
+ {id:'cdc3',n:'Casa della Comunità Ognina',t:'cdc',hub:false,acc:true,km:4.6,addr:'Via del Rotolo 8',orari:'Lun–ven 8–20',serv:['Medico di base','Prelievi','Screening'],first:'Martedì 22',rm:[4.7,35],g:[4.4,61],asp:{attesa:4.5,gentilezza:4.8,pulizia:4.7,chiarezza:4.6},x:80,y:24},
+ {id:'cdc4',n:'Casa della Comunità Misterbianco',t:'cdc',hub:true,acc:true,km:7.2,addr:'Via Garibaldi 210, Misterbianco',orari:'Tutti i giorni 8–20',serv:['Medico di base','Diagnostica di base','Prelievi','Dermatologia','Continuità assistenziale'],first:'Domani',rm:[4.5,82],g:[4.1,173],asp:{attesa:4.2,gentilezza:4.7,pulizia:4.5,chiarezza:4.4},x:8,y:40},
+ {id:'lab1',n:'Laboratorio Analisi Piazza Verga',t:'lab',acc:true,km:1.2,addr:'Piazza Giovanni Verga 5',orari:'Lun–sab 7–11 prelievi',serv:['Analisi del sangue','Profilo lipidico','Esami delle urine'],first:'Domani 7:30',rm:[4.9,311],g:[4.7,820],asp:{attesa:4.8,gentilezza:4.9,pulizia:4.9,chiarezza:4.8},x:40,y:30},
+ {id:'dia1',n:'Centro Diagnostico Corso Italia',t:'dia',acc:true,km:1.9,addr:'Corso Italia 160',orari:'Lun–ven 8–19',serv:['Ecografia','Radiografia','TAC','Risonanza magnetica'],first:'Martedì 22',rm:[4.7,203],g:[4.6,540],asp:{attesa:4.4,gentilezza:4.8,pulizia:4.9,chiarezza:4.7},x:66,y:40},
+ {id:'spe1',n:'Centro Cardiologico Via Etnea',t:'spe',acc:true,km:2.2,addr:'Via Etnea 340',orari:'Lun–ven 9–18',serv:['Visita cardiologica','Elettrocardiogramma','Holter'],first:'Giovedì 24',rm:[4.6,97],g:[4.4,265],asp:{attesa:4.3,gentilezza:4.7,pulizia:4.6,chiarezza:4.7},x:52,y:16},
+ {id:'spe2',n:'Poliambulatorio Viale Africa',t:'spe',acc:true,km:2.6,addr:'Viale Africa 72',orari:'Lun–ven 8–20',serv:['Dermatologia','Oculistica','Ortopedia'],first:'Lunedì 28',rm:[4.4,64],g:[4.3,190],asp:{attesa:4.0,gentilezza:4.6,pulizia:4.5,chiarezza:4.4},x:74,y:58},
+ {id:'dia2',n:'Studio Radiologico Picanello',t:'dia',acc:false,km:3.1,addr:'Via Galermo 18',orari:'Lun–ven 9–19',serv:['Ecografia','Radiografia'],first:'Domani',rm:[4.3,22],g:[4.5,88],asp:{attesa:4.6,gentilezza:4.4,pulizia:4.3,chiarezza:4.2},x:86,y:46}];
+const PTYPE={cdc:'Casa della Comunità',lab:'Laboratorio analisi',dia:'Diagnostica per immagini',spe:'Specialisti'};
+const PREV={cdc1:[['M.',5,'Prelievo in 10 minuti, personale gentilissimo. Il referto è arrivato in app il giorno dopo.','Prelievo · novembre 2026'],['G.',4,'Bene la visita con il medico di base, un po’ di attesa all’accettazione.','Visita · ottobre 2026']],lab1:[['A.',5,'Velocissimi, senza fila con la prenotazione.','Analisi del sangue · dicembre 2026']],dia1:[['F.',5,'Ecografia puntuale e spiegata bene.','Ecografia · novembre 2026']]};
+const place=id=>PLACES.find(p=>p.id===id);
+const fmt1=n=>n.toFixed(1).replace('.',',');
+function stars(v,sz=14){let o='';for(let i=1;i<=5;i++){const f=Math.max(0,Math.min(1,v-i+1));o+=`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sg${i}${Math.round(v*10)}"><stop offset="${f*100}%" stop-color="#f5a524"/><stop offset="${f*100}%" stop-color="#d9dce6"/></linearGradient></defs><path fill="url(#sg${i}${Math.round(v*10)})" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>`}return `<span class="stars" role="img" aria-label="${fmt1(v)} su 5">${o}</span>`}
+function ratingRow(p,big){return `<div class="rating${big?' big':''}"><span class="r-rm">${stars(p.rm[0],big?18:14)}<b>${fmt1(p.rm[0])}</b><span class="mut">Rete Medica · ${p.rm[1]}</span></span><span class="r-g"><img src="idp/social-google.svg" alt="Google" class="g-ico"><b>${fmt1(p.g[0])}</b><span class="mut">(${p.g[1]})</span></span></div>`}
+function plist(){const f=S.sf;let l=PLACES.filter(p=>(f.tipo==='all'||p.t===f.tipo)&&(!f.acc||p.acc)&&(!f.q||norm(p.n+' '+p.serv.join(' ')+' '+S.services.filter(sv=>sv.at&&sv.at.includes(p.id)).map(sv=>sv.n+' '+(sv.k||'')).join(' ')).includes(norm(f.q).slice(0,6))));
+ const fd=x=>({'Domani':0,'Domani 7:30':0}[x]??(parseInt(x.replace(/\D/g,''))||30));
+ l.sort(f.sort==='dist'?(a,b)=>a.km-b.km:f.sort==='rate'?(a,b)=>b.rm[0]-a.rm[0]:(a,b)=>fd(a.first)-fd(b.first));return l}
+function pcard(p,i){return `<button class="pcard" data-open="struttura" data-id="${p.id}"><span class="pnum">${i+1}</span><span class="grow" style="flex:1;min-width:0"><b style="display:block">${esc(p.n)}</b>
+ <span class="xs mut" style="display:block">${PTYPE[p.t]}${p.t==='cdc'?(p.hub?' · hub':' · spoke'):''} · ${String(p.km).replace('.',',')} km</span>${ratingRow(p)}
+ <span class="pills" style="gap:6px;margin-top:6px">${p.acc?'<span class="chip ok">Accreditata SSN</span>':'<span class="chip mutd">Solo privato</span>'}<span class="chip mutd">Primo posto: ${esc(p.first)}</span></span></span>${ic('chevR',18)}</button>`}
+function vStrutture(){const f=S.sf;const l=plist();
+ const chips=[['all','Tutte'],['cdc','Case della Comunità'],['lab','Laboratori'],['dia','Diagnostica'],['spe','Specialisti']].map(([k,t])=>`<button class="pill" aria-pressed="${f.tipo===k}" data-sft="${k}">${t}</button>`).join('');
+ const map=`<div class="pmap" role="img" aria-label="Mappa delle strutture vicine"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 62 C20 58 35 70 55 60 S85 50 100 56" stroke="#c9d6ea" stroke-width="3" fill="none"/><path d="M30 0 C34 30 44 50 42 100" stroke="#dde5f2" stroke-width="2" fill="none"/><path d="M0 30 L100 22" stroke="#dde5f2" stroke-width="2"/><path d="M70 0 C66 40 78 70 72 100" stroke="#dde5f2" stroke-width="2" fill="none"/><path d="M88 0 L100 0 L100 100 L92 100 C86 70 96 40 88 0Z" fill="#d6e8f7"/></svg>
+ <span class="me-dot" style="left:44%;top:48%" title="Tu sei qui"></span>${l.map((p,i)=>`<button class="pin ${p.t}" style="left:${p.x}%;top:${p.y}%" data-open="struttura" data-id="${p.id}" aria-label="${esc(p.n)}">${i+1}</button>`).join('')}</div>`;
+ return `${back('Strutture vicino a te','')}<div class="stack">
+ <label class="field"><span class="sr">Cerca</span><input class="in" type="search" id="sq" placeholder="Struttura, esame o specialità" value="${esc(f.q)}"></label>
+ <div class="pills scrollx">${chips}</div>
+ <div class="row" style="flex-wrap:wrap;gap:10px"><label class="row" style="gap:8px;font-weight:600;font-size:14px"><input type="checkbox" class="sw" data-sfacc ${f.acc?'checked':''} aria-label="Solo accreditate SSN">Solo accreditate SSN</label><span class="grow"></span>
+ <label class="xs mut" for="ssort">Ordina</label><select id="ssort" class="in" style="width:auto;min-height:40px;padding:6px 10px;font-size:14px"><option value="dist" ${f.sort==='dist'?'selected':''}>Più vicine</option><option value="rate" ${f.sort==='rate'?'selected':''}>Valutazione</option><option value="first" ${f.sort==='first'?'selected':''}>Prima disponibilità</option></select></div>
+ ${map}
+ <div class="note sm">${ic('info',18)}<span>Le <b>stelle</b> sono le recensioni di chi ha fatto una prestazione con Rete Medica. Accanto c’è il voto su <b>Google</b>. Accreditata SSN: paghi solo il ticket, se dovuto.</span></div>
+ <div class="stack" style="gap:10px">${l.map(pcard).join('')||'<p class="mut">Nessuna struttura con questi filtri.</p>'}</div>
+ <p class="xs mut" style="text-align:center;margin:4px 0 0">Strutture e valutazioni di esempio.</p></div>`}
+function vStruttura(){const p=place(S.view.id);const rv=PREV[p.id]||[];const asp=Object.entries(p.asp);
+ return `${back(p.n,'')}<div class="stack">
+ <div class="card stack" style="gap:8px"><div class="pills" style="gap:6px"><span class="chip">${PTYPE[p.t]}${p.t==='cdc'?(p.hub?' · hub':' · spoke'):''}</span>${p.acc?'<span class="chip ok">Accreditata SSN</span>':'<span class="chip mutd">Solo privato, a pagamento</span>'}</div>
+ <div class="row" style="gap:8px">${ic('home',18)}<span>${esc(p.addr)} · ${String(p.km).replace('.',',')} km</span></div><div class="row" style="gap:8px">${ic('clock',18)}<span>${esc(p.orari)}</span></div>
+ <div class="pills" style="gap:6px">${p.serv.map(x=>`<span class="chip mutd">${esc(x)}</span>`).join('')}</div></div>
+ <div class="card stack" style="gap:10px"><div class="lbl">VALUTAZIONI</div>
+ <div class="row" style="align-items:flex-end"><span class="grow"><span style="font:700 34px Sora">${fmt1(p.rm[0])}</span> ${stars(p.rm[0],18)}<span class="xs mut" style="display:block">${p.rm[1]} recensioni verificate su Rete Medica</span></span>
+ <span style="text-align:right"><span class="row" style="gap:6px;justify-content:flex-end"><img src="idp/social-google.svg" alt="" class="g-ico"><b style="font-size:20px">${fmt1(p.g[0])}</b></span><span class="xs mut">${p.g[1]} recensioni su Google</span></span></div>
+ ${asp.map(([k,v])=>`<div class="bar"><span>${k[0].toUpperCase()+k.slice(1)}</span><i><b style="width:${v/5*100}%"></b></i><span class="mono xs">${fmt1(v)}</span></div>`).join('')}
+ ${rv.map(r=>`<div class="rev"><div class="row" style="gap:8px"><span class="av s">${r[0]}</span>${stars(r[1],12)}<span class="xs mut grow" style="text-align:right">${esc(r[3])}</span></div><p style="margin:6px 0 0">${esc(r[2])}</p><span class="chip ok" style="margin-top:6px">${ic('check',12)} Prestazione verificata</span></div>`).join('')}
+ <a class="btn txt" style="justify-content:flex-start" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' '+p.addr+' Catania')}" target="_blank" rel="noopener">Vedi le recensioni su Google Maps</a></div>
+ <div class="sticky"><button class="btn" data-place="${p.id}">${S.book?'Scegli questa struttura':'Prenota qui'}</button><a class="btn out" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.addr+' Catania')}" target="_blank" rel="noopener">Indicazioni</a></div></div>`}
+// ---------- HELPERS (allineati a Figma «Area Paziente (Mobile)»)
+const hh=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const GG=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+const MS=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const dshort=d=>GG[d.getDay()]+' '+d.getDate()+' '+MS[d.getMonth()];
+const km=n=>String(n).replace('.',',')+' km';
+function ptitle(t,sub,right=''){return `<div class="ptitle"><div style="flex:1"><h1>${esc(t)}</h1>${sub?`<div class="mut sm">${sub}</div>`:''}</div>${right}</div>`}
+function bigHead(){const me=P('me');return `<div class="hh"><div class="row"><div style="flex:1"><div class="sm" style="opacity:.85">Ciao,</div><h1>${esc(me.s==='Io'?'Marco':me.s)}</h1></div><button class="hav" data-open="profilo" aria-label="Il tuo profilo">${me.i}</button></div></div>
+ <button class="hsearch" data-go="esami">${ic('cal',20)}<span style="flex:1;text-align:left">Cerca e prenota un esame</span>${ic('chevR',18)}</button>`}
+function ageFromCf(cf){if(!/^[A-Z0-9]{16}$/.test(cf||''))return null;const yy=+cf.slice(6,8),m='ABCDEHLMPRST'.indexOf(cf[8]);let d=+cf.slice(9,11);if(isNaN(yy)||m<0||isNaN(d))return null;if(d>40)d-=40;const y=yy<=26?2000+yy:1900+yy;const b=new Date(y,m,d);let a=OGGI.getFullYear()-y;if(OGGI<new Date(OGGI.getFullYear(),m,d))a--;return {a,b}}
+function firstSlots(sv,p,n=6){const out=[];const off=PLACES.indexOf(p)%3;const times=['08:30','09:00','10:30','11:00','15:30','16:00'];let d=new Date(OGGI);d.setDate(d.getDate()+1+off);let g=0;
+ while(out.length<n&&g<60){g++;const dd=d.getDay(),dm=d.getDate(),mm=d.getMonth();if(sv.d.includes(dd)&&dd!==0&&!(mm===11&&(dm===24||dm===25||dm===26||dm===31))){const k=(dm+off)%times.length;[times[k],times[(k+2)%times.length]].forEach(t=>{if(out.length<n){const [H,M]=t.split(':').map(Number);out.push(new Date(d.getFullYear(),mm,dm,H,M))}})}d.setDate(d.getDate()+1)}return out}
+function offers(){const q=S.q||'';let l=[];S.services.forEach(sv=>{if(!svcMatch(sv,q))return;sv.at.forEach(id=>{const p=place(id);if(S.placeF&&S.placeF!==id)return;l.push({sv,p,dt:firstSlots(sv,p,1)[0]})})});
+ const so=S.esSort;l.sort(so==='dist'?(a,b)=>a.p.km-b.p.km||a.dt-b.dt:so==='date'?(a,b)=>a.dt-b.dt||a.p.km-b.p.km:(a,b)=>b.p.rm[0]-a.p.rm[0]||a.p.km-b.p.km);return l}
+function ocard(o){return `<div class="ocard"><div class="row" style="align-items:flex-start"><span class="grow"><b style="font:600 18px Sora;display:block">${esc(o.sv.n)}</b><span class="mut sm">${esc(o.p.n)}</span></span>${o.p.acc?'<span class="chip ok">SSN</span>':'<span class="chip mutd">Privato</span>'}</div>
+ ${ratingRow(o.p)}<div class="row sm mut" style="gap:6px">${ic('home',16)}${km(o.p.km)} · ${esc(o.p.addr)}</div><div class="row sm" style="gap:6px;color:var(--ok);font-weight:600">${ic('clock',16)}${dshort(o.dt)}, ${hh(o.dt)}</div>
+ <button class="btn out" data-offer="${o.sv.id}|${o.p.id}">Scegli e prenota</button></div>`}
+const perLbl=k=>k==='me'?'Per te':'Per '+P(k).n;
+
+// ---------- HOME
+function famCard(){const ks=Object.keys(S.people).filter(k=>S.people[k].st==='Attiva');return `<div class="card"><div class="row"><span class="lbl grow">PRENOTI ANCHE PER</span><button class="btn txt auto" style="min-height:32px;padding:0" data-open="profilo">Gestisci</button></div>
+ <div class="row" style="gap:16px;margin-top:10px;overflow-x:auto">${ks.map(k=>`<button class="fav" data-open="fam" data-id="${k}"><span class="av l ${k==='me'?'soft':''}">${P(k).i}</span><span class="xs">${k==='me'?'Tu':esc(P(k).s)}</span></button>`).join('')}<button class="fav" data-go="addfam"><span class="av l dash">${ic('plus',18)}</span><span class="xs" style="color:var(--pri)">Aggiungi</span></button></div></div>`}
+function nextCard(){const b=S.bookings.filter(x=>x.who==='me'&&x.date>=OGGI&&x.st!=='Disdetta'&&x.st!=='Eseguita').sort((a,c)=>a.date-c.date)[0];if(!b)return '';
+ return `<div class="card"><div class="lbl">PROSSIMA VISITA</div><div class="row" style="margin-top:8px"><button class="row grow" style="border:0;background:none;padding:0;text-align:left" data-open="booking" data-id="${b.id}"><span class="ico sq">${ic('cal')}</span><span class="grow"><b style="font:600 18px Sora;display:block">${b.date.getDate()} ${MS[b.date.getMonth()][0].toUpperCase()+MS[b.date.getMonth()].slice(1)}, ${hh(b.date)}</b><span class="mut sm">${esc(b.doc||svc(b.svc).n)}</span></span></button>${b.video?`<button class="vbtn" data-act="video" aria-label="Entra in televisita">${ic('video',20)}</button>`:''}</div>
+ ${b.st==='Da confermare'?`<div class="conf"><span class="sm"><b>Confermi la tua presenza?</b> Se non puoi venire liberiamo l’orario.</span><div class="btns"><button class="btn" data-conf="${b.id}" style="min-height:42px">Confermo</button><button class="btn out" data-nopuo="${b.id}" style="min-height:42px">Non posso</button></div></div>`:''}</div>`}
+function vHome(){const rxp=S.rx.find(r=>r.st==='Da prenotare');const nref=S.refs.filter(r=>r.who==='me').length;const dom=!S.domDone;
+ return `${bigHead()}<div class="stack" style="margin-top:16px">${famCard()}${nextCard()}
+ <div class="tiles"><button class="tile" data-go="chat">${ic('msg',22)}<b>Scrivi al medico</b><span class="xs mut">Risposta in giornata</span></button><button class="tile" data-go="referti">${ic('file',22)}<b>I miei referti</b><span class="xs mut">${nref} documenti</span></button></div>
+ ${rxp?`<button class="hcard" data-go="esami">${icon('pill','ok sq')}<span class="grow"><b>${esc(rxp.t)} consigliato</b><span class="xs mut">Da prenotare entro 30 giorni</span></span><span class="chip ok">Da fare</span></button>`:''}
+ <button class="hcard" data-open="referto" data-id="r1">${icon('file','sq bl')}<span class="grow"><b>Avviso della Dott.ssa Ferri</b><span class="xs mut">Colesterolo in lieve aumento</span></span>${ic('chevR',18)}</button>
+ <button class="hcard" data-act="ter">${icon('pill','ok sq')}<span class="grow"><b>Ramipril 5 mg</b><span class="xs mut">Ogni mattina · 08:00</span></span><span class="chip ${S.ter.taken?'ok':'pen'}">${S.ter.taken?'Presa':'Da prendere'}</span></button>
+ ${dom?`<button class="hcard" data-open="dom" data-id="gio">${icon('home','sq bl')}<span class="grow"><b>Visita a domicilio per Giovanni</b><span class="xs mut">Oggi tra le 9:30 e le 10:30 · in arrivo</span></span>${ic('chevR',18)}</button>`:''}
+ <button class="hcard" data-open="referto" data-id="r2">${icon('file','sq bl')}<span class="grow"><b>Nuovo esame disponibile</b><span class="xs mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block">L’elettrocardiogramma del 17 dic è stato caricato</span></span>${ic('chevR',18)}</button>
+ <button class="hcard" data-open="strutture">${icon('search','sq bl')}<span class="grow"><b>Strutture vicino a te</b><span class="xs mut">Case della Comunità e centri accreditati</span></span>${ic('chevR',18)}</button></div>`}
+
+// ---------- ESAMI E PRENOTAZIONI
+function vEsami(){const seg=`<div class="seg"><button aria-pressed="${S.esTab==='cerca'}" data-es="cerca">${ic('search',18)}Cerca esame</button><button aria-pressed="${S.esTab==='mie'}" data-es="mie">${ic('cal',18)}Prenotazioni</button></div>`;
+ if(S.esTab==='mie'){const ks=['all'].concat(Object.keys(S.people).filter(k=>S.people[k].st==='Attiva'));const l=S.bookings.filter(b=>(S.pf==='all'||b.who===S.pf)&&b.st!=='Eseguita').sort((a,b)=>a.date-b.date);
+  return `${ptitle('Prenotazioni','Le tue e quelle dei tuoi familiari')}<div class="stack">${seg}<div class="pills scrollx">${ks.map(k=>`<button class="pill sm2" aria-pressed="${S.pf===k}" data-pf="${k}">${k==='all'?'Tutti':k==='me'?'Io':esc(P(k).s)}</button>`).join('')}</div>
+  ${l.map(b=>`<button class="ocard" style="border:0;text-align:left" data-open="booking" data-id="${b.id}"><div class="row" style="align-items:flex-start"><span class="av s2 ${b.who==='me'?'soft':''}">${P(b.who).i}</span><span class="grow"><b style="font:600 17px Sora;display:block">${esc(svc(b.svc).n)}</b><span class="xs" style="color:var(--pri)">${esc(b.who==='me'?'Per te':'Per '+P(b.who).n)}</span></span>${chip(b.st)}</div>
+  <span>${dshort(b.date)} · ${hh(b.date)} · ${esc(place(b.place||'cdc1').n)}</span>${b.note?`<span class="xs mut">${esc(b.note)}</span>`:''}</button>`).join('')||'<p class="mut">Nessuna prenotazione.</p>'}</div>`}
+ const ind=S.verified?S.rx.filter(r=>r.st==='Da prenotare'):[];const l=offers();const shown=S.showAll||S.q?l:l.slice(0,6);
+ return `${ptitle('Esami e prenotazioni','Catania · Case della Comunità e centri accreditati')}<div class="stack">${seg}
+ ${ind.map(r=>`<div class="indic" id="indBlock"><div class="lbl" style="color:var(--pri)">INDICATO DAL MEDICO</div><b style="font:600 17px Sora">${esc(r.t)}</b><span class="sm mut">Controllo consigliato dalla ${esc(r.by)} · ricetta ${fmtNre(r.nre)}</span><button class="btn out auto sm2" data-pick="${r.svc}" data-forwho="${r.who}">${ic('search',16)}Trova un centro</button></div>`).join('')}
+ <div class="field"><label for="q">Esame o visita</label><input class="in" type="search" id="q" placeholder="Emocromo, ECG, dermatologo…" value="${esc(S.q||'')}" autocomplete="off"></div>
+ <div class="sorts">${[['dist','Più vicino','home'],['date','Prima data','clock'],['rate','Valutazione','star']].map(([k,t,i])=>`<button aria-pressed="${S.esSort===k}" data-sort="${k}">${ic(i,18)}${t}</button>`).join('')}</div>
+ ${S.placeF?`<div class="row"><span class="chip" style="padding:6px 12px">Solo: ${esc(place(S.placeF).n)}</span><button class="btn txt auto" data-act="clearPlace" style="min-height:32px">Togli filtro</button></div>`:''}
+ <div id="svcList">${resList(l,shown)}</div>
+ <button class="btn txt" data-open="strutture">${ic('home',18)}Vedi le strutture sulla mappa</button></div>`}
+function resList(l,shown){if(!l.length)return `<p class="mut" style="margin:0 0 10px">Nessuna prestazione trovata per «${esc(S.q||'')}».</p><div class="pills">${['Dermatologo','Ecografia','Oculista','Emocromo'].map(x=>`<button class="pill" data-sugg="${x}">${x}</button>`).join('')}</div>`;
+ return `<p class="sm mut" style="margin:0 0 10px">${l.length} prestazioni disponibili · prenoti con il Servizio Sanitario, paghi solo l’eventuale ticket in struttura</p><div class="stack" style="gap:12px">${shown.map(ocard).join('')}</div>${shown.length<l.length?`<button class="btn txt" data-act="showAll">Mostra tutte (${l.length})</button>`:''}`}
+function vConfermata(){const b=S.bookings.find(x=>x.id===S.view.id);const p=place(b.place||'cdc1');return `<div class="stack" style="align-items:center;text-align:center;padding-top:32px"><span class="ico ok" style="width:88px;height:88px">${ic('check',40)}</span><h1 style="font-size:26px">Prenotazione confermata</h1><p class="mut" style="margin:0">${esc(svc(b.svc).n)} · ${esc(perLbl(b.who))}<br>${dlabel(b.date)}, ${hh(b.date)}<br>${esc(p.n)}</p><div class="card" style="width:100%"><div class="lbl">CODICE PRENOTAZIONE</div><div style="font:600 22px Sora;color:var(--pri)">${b.code}</div></div><div class="note" style="text-align:left">${ic('bell',18)}<span>Ti ricordiamo l’appuntamento il giorno prima${b.who!=='me'?' sul tuo telefono':''}. Porta la tessera sanitaria${b.who!=='me'?' di '+esc(P(b.who).s):''}.</span></div><div class="sticky" style="width:100%"><button class="btn out" data-act="ical">Aggiungi al calendario</button><button class="btn" data-act="toMie">Vai alle prenotazioni</button></div></div>`}
+function vBooking(){const b=S.bookings.find(x=>x.id===S.view.id);const p=place(b.place||'cdc1');const kv=(k,v)=>`<div style="padding:8px 0"><div class="lbl">${k}</div><div>${v}</div></div>`;const act=b.date>=OGGI&&b.st!=='Disdetta'&&b.st!=='Eseguita';
+ return `${back(svc(b.svc).n,'')}<div class="stack"><div class="card"><div class="row">${chip(b.st)}</div>${kv('Per',esc(P(b.who).n))}${kv('Quando',dlabel(b.date)+' '+b.date.getFullYear()+', '+hh(b.date))}${kv('Dove',esc(p.n)+' · '+esc(b.room||'')+'<br><span class="mut sm">'+esc(p.addr)+'</span>')}${kv('Codice',b.code)}${b.note?kv('Da sapere',esc(b.note)):''}</div>
+ ${b.st==='Da confermare'?`<div class="btns"><button class="btn" data-conf="${b.id}">Confermo</button><button class="btn out" data-nopuo="${b.id}">Non posso venire</button></div>`:''}${act?`<div class="btns"><button class="btn out" data-sposta="${b.id}">Sposta</button><button class="btn dng" data-disdici="${b.id}">Disdici</button></div>`:''}</div>`}
+
+// dialog di prenotazione (Figma «Prenotazione (dialog)»)
+function bookDlg(){const k=S.bk;const sv=svc(k.svc),p=place(k.place);const who=k.who;const sl=firstSlots(sv,p,6);if(k.slot==null)k.slot=0;
+ const perRow=who==='me'?`<div class="row sm"><span class="grow mut">Per te · ${esc(P('me').n)}</span><button class="linkb" data-act="perAltro">Prenota per qualcun altro</button></div>`
+ :`<div class="perbox"><span class="av s2">${P(who).i}</span><span class="grow"><b style="color:var(--pri);display:block">Per ${esc(P(who).n)}</b><span class="xs mut">${esc(P(who).rel)} · ${P(who).tag==='Genitore'?'sei il genitore':'delega attiva'}</span></span><button class="linkb" data-act="perAltro">Cambia</button></div>`;
+ layer.innerHTML=`<div class="ov c" data-close><div class="dlg" role="dialog" aria-label="Prenota ${esc(sv.n)}"><div class="row" style="align-items:flex-start"><h2 class="grow" style="font-size:21px">${k.move?'Sposta':'Prenota'} ${esc(sv.n)}</h2><button class="x" data-close aria-label="Chiudi">${ic('x',20)}</button></div>
+ <span class="mut sm">${esc(p.n)} · ${esc(p.addr)}</span>${k.move?'':perRow}
+ <div class="field"><label for="bslot">Data e ora</label><select class="in" id="bslot">${sl.map((d,i)=>`<option value="${i}" ${k.slot===i?'selected':''}>${dshort(d)}, ${hh(d)}</option>`).join('')}</select></div>
+ <div class="tick"><span class="mono">Ticket</span><span class="sm mut">${p.acc?'Lo paghi in struttura, se dovuto. Nessun pagamento in app.':'Struttura privata: il costo te lo dice la struttura.'}</span></div>
+ ${k.rx&&(S.rx.find(r=>r.nre===k.rx)||{}).who===who?`<span class="xs mut">Con la ricetta ${fmtNre(k.rx)} · porta la tessera sanitaria</span>`:''}
+ <button class="btn" data-act="bkOk">${ic('check',18)}Conferma ${k.move?'il nuovo orario':'prenotazione'}</button></div></div>`}
+function perSheet(){const k=S.bk;const ks=Object.keys(S.people).filter(x=>S.people[x].st==='Attiva');k.tmp=k.who;
+ const draw=()=>{layer.innerHTML=`<div class="ov" data-close><div class="sheet" role="dialog" aria-label="Per chi è la prenotazione"><span class="grab"></span><h2 style="font-size:22px">Per chi è la prenotazione?</h2><p class="mut sm" style="margin:0">${esc(svc(k.svc).n)} · ${esc(place(k.place).n)}</p>
+ ${ks.map(x=>`<button class="opt" aria-pressed="${k.tmp===x}" data-perwho="${x}"><span class="av s2 ${x==='me'?'soft':''}">${P(x).i}</span><span class="grow"><b style="display:block">${x==='me'?'Per me':esc(P(x).n)}</b><span class="xs mut">${x==='me'?esc(P('me').n)+' · il tuo profilo':esc(P(x).rel)}</span></span>${x!=='me'&&P(x).tag?`<span class="chip ok">${esc(P(x).tag)}</span>`:''}<span class="radio"></span></button>`).join('')}
+ <button class="opt" data-act="perNuovo"><span class="av s2 soft">${ic('plus',16)}</span><span class="grow"><b style="display:block">Aggiungi nuovo</b><span class="xs mut">Aggiungi nuovo parente o persona assistita</span></span><span class="radio"></span></button>
+ <p class="xs mut" style="margin:0">Prenoti sempre con il tuo SPID o CIE. La persona non deve avere l’app.</p><button class="btn" data-act="perOk">Continua</button></div></div>`};k.draw=draw;draw()}
+
+// ---------- CHAT
+function vChatTab(){const c=S.convs.find(x=>x.id===S.chatId)||S.convs[0];c.unread=false;S.view=null;
+ const others=S.convs.length>1?`<div class="pills scrollx" style="margin:-4px 0 10px">${S.convs.map(x=>`<button class="pill sm2" aria-pressed="${x.id===c.id}" data-chat="${x.id}">${esc(x.doc.replace('Dr.ssa ','').replace('Dr. ',''))} · ${x.who==='me'?'per te':'per '+esc(P(x.who).s)}</button>`).join('')}</div>`:'';
+ return `<div class="chead"><span class="av">${c.ini}</span><span class="grow"><b style="display:block">${esc(c.doc)}</b><span class="sm row" style="gap:6px"><i class="ok-dot"></i>Disponibile · risponde in giornata</span></span></div>${others}
+ <div id="msgs" class="stack" style="gap:14px">${c.msgs.map(m=>m.me?`<div class="cm r"><div class="cmeta">${ic('check',13)} Tu · ${esc(m.time)} · Inviato</div><div class="cb me">${m.at?`<div class="row sm" style="gap:6px;margin-bottom:6px">${ic('file',16)}${esc(m.at)}</div>`:''}${m.t?esc(m.t):''}</div></div>`:`<div class="cm"><div class="cmeta">${esc(c.doc)} · ${esc(m.time)}</div><div class="cb">${esc(m.t)}</div></div>`).join('')}</div>
+ <p class="xs mut" style="text-align:center;margin:14px 0 0">Per le urgenze chiama il 112. La chat non è seguita in tempo reale.</p>
+ <form class="composer" id="comp"><label class="up" title="Allega foto o PDF">${ic('upload',22)}<input type="file" id="att" accept="image/*,.pdf" style="display:none"></label><input class="in" id="txt" placeholder="Scrivi un messaggio…" autocomplete="off"><button class="send" aria-label="Invia">${ic('send',20)}</button></form>`}
+function vChat(){S.chatId=S.view.id;S.tab='chat';return vChatTab()}
+
+// ---------- REFERTI
+function vReferti(){const ks=['Tutti','Esame','Referto','Cartella','Prescrizione'];const l=S.refs.filter(r=>S.refF==='Tutti'||r.k===S.refF);
+ return `${ptitle('Referti e cartelle','Tuoi e dei tuoi familiari')}<div class="stack"><div class="pills scrollx">${ks.map(k=>`<button class="pill sm2" aria-pressed="${S.refF===k}" data-reff="${k}">${k}</button>`).join('')}</div>
+ ${l.map(r=>{const kc={Esame:'bl',Referto:'bl',Cartella:'',Prescrizione:'ok'}[r.k];return `<div class="dcard"><div class="row" style="align-items:flex-start"><button class="row grow" style="border:0;background:none;padding:0;text-align:left;align-items:flex-start" ${r.rx?`data-open="ricetta" data-id="${r.rx}"`:r.vals?`data-open="referto" data-id="${r.id}"`:'data-act="pdf"'}><span class="ico sq bl">${ic('file')}</span><span class="grow"><b style="display:block">${esc(r.f)}</b><span class="row xs" style="gap:8px;margin-top:2px"><span class="chip ${kc}">${r.k}</span><span class="mut">${esc(r.dt.replace(' 2026',' 2026').replace(/ (\w{3})\w* /,' $1 '))}</span>${r.who!=='me'?`<span class="mut">· per ${esc(P(r.who).s)}</span>`:''}</span></span></button><button class="round sm3" data-act="pdf" aria-label="Scarica">${ic('down',18)}</button></div>
+ ${r.share!==undefined?`<label class="check xs" style="padding:8px 0 0"><input type="checkbox" data-share="${r.id}" ${r.share?'checked':''}><span style="color:var(--pri)">Condividi con la Dr.ssa Ferri</span></label>`:`<span class="xs mut" style="display:block;margin-top:8px">${esc(r.src)}</span>`}
+ ${r.line?`<span class="mono xs" style="display:block;margin-top:4px">${esc(r.line)}</span>`:''}</div>`}).join('')||'<p class="mut">Nessun documento.</p>'}</div>`}
+function vRicetta(){const r=S.rx.find(x=>x.nre===S.view.id);const kv=(k,v,m)=>`<div style="padding:6px 0"><div class="lbl">${k}</div><div class="${m?'mono':''}">${v}</div></div>`;
+ return `${back('Ricetta '+r.typ.toLowerCase(),'')}<div class="stack"><div class="card"><div class="lbl">PROMEMORIA DELLA RICETTA DEMATERIALIZZATA</div>${kv('Numero di ricetta (NRE)',fmtNre(r.nre),1)}<div style="margin:6px 0">${barcode(r.nre,56)}</div>${kv('Codice fiscale','RSSMRC80A01Z999A',1)}<div class="pills" style="margin-top:6px">${r.pr?`<span class="chip pen">Priorità ${r.pr}</span>`:''}<span class="chip mutd">${esc(r.by)} · ${esc(r.dt)}</span></div><p class="xs mut" style="margin:8px 0 0">Codice a barre e codice fiscale di esempio.</p></div>
+ <div class="lbl">${r.typ==='Farmaceutica'?'FARMACI PRESCRITTI':'PRESTAZIONI PRESCRITTE'}</div><div class="card">${r.items.map(i=>`<div style="padding:8px 0"><b>${esc(i)}</b></div>`).join('')}</div>
+ <div class="sticky"><button class="btn out" data-act="banco">Mostra al banco</button>${r.svc&&r.st==='Da prenotare'?`<button class="btn" data-pick="${r.svc}" data-forwho="${r.who}">Prenota</button>`:''}</div></div>`}
+function vReferto(){const r=S.refs.find(x=>x.id===S.view.id);
+ return `${back(r.t+' · '+r.dt.replace(' 2026',''),'')}<div class="stack">${r.note?`<div class="card" style="background:var(--pc)"><div class="lbl" style="color:var(--pri)">NOTA DELLA DR.SSA FERRI</div><p style="margin:4px 0 0">${esc(r.note)}</p></div>`:''}
+ <div class="card">${(r.vals||[]).map(v=>`<div class="val ${v[4]?'low':''}"><div><b>${esc(v[0])}</b><div class="mut sm">Riferimento ${esc(v[3])} ${esc(v[2])}</div></div><div style="text-align:right"><span class="mono" style="${v[4]?'color:var(--err)':''}">${esc(v[1])} ${esc(v[2])}</span>${v[4]?`<div class="sm" style="color:var(--err);font-weight:600;display:flex;gap:4px;align-items:center;justify-content:flex-end">${ic('alert',14)}Fuori range</div>`:''}</div></div>`).join('')}</div>
+ ${r.id==='r1'?item(icon('trend'),'Vedi l’andamento del colesterolo LDL','Ultimi due anni',undefined,'data-open="andamento" data-id="ldl"'):''}
+ <div class="sticky">${r.id==='r1'&&S.rx.find(x=>x.svc==='lip'&&x.st==='Da prenotare')?'<button class="btn" data-pick="lip" data-forwho="me">Prenota il profilo lipidico</button>':''}<button class="btn out" data-act="pdf">${ic('down',18)}Scarica il PDF firmato</button></div></div>`}
+const LDL=[[128,'giu 24'],[121,'gen 25'],[124,'lug 25'],[131,'gen 26'],[136,'giu 26'],[142,'dic 26']];
+function vAndamento(){return `${back('Colesterolo LDL','')}<div class="stack"><p class="mut sm" style="margin:0">Valori di esempio. La fascia verde è il riferimento del laboratorio (sotto 115 mg/dL).</p><div class="card"><svg id="ch" width="100%" height="240" role="img" aria-label="Colesterolo LDL da 128 a 142 mg/dL tra giugno 2024 e dicembre 2026"></svg></div><div class="card">${item(icon('trend','pen'),'In lieve aumento: da 124 a 142 mg/dL','Ultima misura: 12 dicembre 2026','')}</div><div class="note">${ic('info',18)}<span>Per capire cosa significano i tuoi valori parla con il tuo medico: puoi scrivergli dalla Chat.</span></div></div>`}
+function drawChart(){const svg=document.getElementById('ch');if(!svg)return;const W=svg.clientWidth||320,H=240,L=36,R=16,T=20,B=30;const pts=LDL;const X=i=>L+i*(W-L-R)/(pts.length-1),Y=v=>T+(160-v)*(H-T-B)/(160-90);
+ let s=`<rect x="${L}" y="${Y(115)}" width="${W-L-R}" height="${Y(90)-Y(115)}" fill="var(--okc)"/><text x="${L+6}" y="${Y(115)+16}" font-size="12" fill="var(--ok)">riferimento</text>`;
+ s+=`<polyline fill="none" stroke="var(--pri)" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(p[0])).join(' ')}"/>`;
+ pts.forEach((p,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(p[0])}" r="5" fill="${i===pts.length-1?'var(--pri)':'var(--card)'}" stroke="var(--pri)" stroke-width="2"/><text x="${X(i)}" y="${Y(p[0])-11}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${p[0]}</text><text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${p[1]}</text>`});svg.innerHTML=s}
+
+// ---------- AVVISI
+function vAvvisi(){return `${ptitle('Avvisi','',`<button class="btn txt auto" data-act="readall" style="min-height:36px">Segna tutti letti</button>`)}<div class="stack" style="gap:12px">${S.avvisi.map(a=>`<button class="acard ${a.unread?'':'read'}" data-avv="${a.id}"><span class="ico sq ${a.c||'bl'}">${ic(a.ic)}</span><span class="grow"><b style="display:block">${esc(a.t)}</b><span class="sm mut" style="display:block">${esc(a.s)}</span><span class="xs mut">${esc(a.when)}</span></span>${a.unread?'<i class="udot" aria-label="Non letto"></i>':''}</button>`).join('')}</div>`}
+
+// ---------- VISITA A DOMICILIO (Figma «Visita a domicilio»)
+function vDom(){const p=P('gio');return `${back('Visita a domicilio','')}<div class="stack"><div class="card"><div class="lbl">OGGI · PER ${esc(p.s.toUpperCase())}</div><div style="font:600 22px Sora;margin:6px 0">Tra le 9:30 e le 10:30</div><div class="mut">${esc(p.n)} · Via Etnea 120, Catania</div><span class="chip ok" style="margin-top:10px">${ic('check',13)} Confermato</span></div>
+ <div class="card"><ol class="tl"><li class="done"><i></i><div><b>Richiesta inviata dal medico</b><span class="mut sm">08:12 · Dr.ssa Ferri</span></div></li><li class="done"><i></i><div><b>Équipe ADI assegnata</b><span class="mut sm">Équipe Nord · Centrale Operativa Territoriale</span></div></li><li><i></i><div><b>Infermiera in arrivo</b><span class="mut sm">Tra le 9:30 e le 10:30</span></div></li></ol></div>
+ <div class="card"><div class="row"><span class="av">CL</span><span class="grow"><b style="display:block">Chiara Leone</b><span class="mut sm">Infermiera di famiglia e comunità</span></span></div><p class="mut" style="margin:12px 0 0">Porterà il kit per il prelievo INR e misurerà la pressione. Tenete a portata di mano la lista dei farmaci.</p></div>
+ <a class="btn" href="tel:+390950000000">Chiama la Centrale Operativa</a><button class="btn out" data-act="smsGio">Avvisa Giovanni con un SMS</button><p class="xs mut" style="text-align:center;margin:0">Numero e indirizzo di esempio.</p></div>`}
+
+// ---------- PROFILO E FAMIGLIA
+function vProfilo(){return `${back('Profilo','')}<div class="stack"><div class="card">${item(`<span class="av me">${P('me').i}</span>`,esc(P('me').n),'CF RSS•••••80A01 · Casa della Comunità Catania Centro','')}</div><div class="lbl">LA MIA FAMIGLIA</div><div class="card">${Object.keys(S.people).filter(k=>k!=='me').map(k=>item(av(k),esc(P(k).n),esc(P(k).rel),chip(P(k).st==='Attiva'?(P(k).tag||'Delega attiva'):P(k).st,P(k).st==='Attiva'?'ok':stc(P(k).st)),`data-open="fam" data-id="${k}"`)).join('')}</div>
+ <button class="btn ton" data-go="addfam">${ic('plus',18)}Aggiungi un familiare</button><div class="card">${item(icon('lock'),'Consensi e privacy','',undefined,'data-open="consensi"')}${item(icon('gear'),'Impostazioni e notifiche','',undefined,'data-open="imp"')}${item(icon('out'),'Esci','',undefined,'data-act="logout"')}</div></div>`}
+function vFam(){const k=S.view.id;if(k==='me')return vProfilo();const p=P(k);const perm=[['pren','Prenotare visite ed esami'],['ric','Vedere le ricette'],['ref','Vedere i referti'],['msg','Scrivere al suo medico']];
+ return `${back(p.n,'')}<div class="stack"><div class="card">${item(`<span class="av l">${p.i}</span>`,esc(p.n),esc(p.rel),chip(p.st==='Attiva'?(p.tag||'Attiva'):p.st,p.st==='Attiva'?'ok':stc(p.st)),'')}</div>${p.st!=='Attiva'?`<div class="note">${ic('info',18)}<span>La Casa della Comunità sta verificando ${p.kind==='tut'?'il provvedimento':'la delega'}. Intanto puoi già prenotare per ${esc(p.s)}.</span></div>${k==='anna'?'<button class="btn" data-act="simConf">Simula conferma della delega</button>':''}`:''}
+ ${p.st==='Attiva'?`<button class="btn" data-act="prenFor" data-id="${k}">Prenota per ${esc(p.s)}</button>`:''}
+ <div class="lbl">COSA PUOI FARE PER ${esc(p.s.toUpperCase())}</div><div class="card">${perm.map(([id,l])=>`<label class="row" style="padding:10px 0"><span class="grow"><b>${l}</b></span><input type="checkbox" class="sw" data-perm="${id}" ${p.perm&&p.perm[id]?'checked':''} aria-label="${l}"></label>`).join('')}</div>
+ <div class="card"><div>Scadenza: ${esc(p.exp)}</div><div class="mut sm">${p.tag==='Genitore'?'Fino al compimento dei 18 anni.':esc(p.s)+' può revocare la delega in qualsiasi momento.'}</div></div><div class="sticky"><button class="btn dng" data-act="revoca">${p.tag==='Genitore'?'Togli dalla famiglia':'Revoca delega'}</button></div></div>`}
+// Figma FAM-03 «Chi aggiungi?»
+function vAddFam(){const f=S.addf||(S.addf={tipo:'min',n:'',cf:'',step:1,dich:false,perm:{pren:true,conf:true,ref:false},doc1:false,doc2:false});
+ if(f.step===2)return f.tipo==='min'?vAddMin():vAddAdult();
+ const opt=(id,t,s)=>`<button type="button" class="opt" aria-pressed="${f.tipo===id}" data-tipo="${id}"><span class="radio"></span><span class="grow"><b style="display:block">${t}</b><span class="xs mut">${s}</span></span></button>`;
+ return `<button class="crumb" data-back="">${ic('chevL',16)}${S.bk?'Per chi prenoti':'Indietro'}</button>${ptitle('Chi aggiungi?','Passo 1 di 2 · I dati della persona')}<form class="stack" id="addf"><b>Che rapporto avete?</b>${opt('min','Figlio o figlia minorenne','Sei genitore o tutore legale')}${opt('ad','Persona adulta che assisti','Per esempio un genitore anziano. Serve una sua delega firmata')}${opt('tut','Persona in tutela o con amministratore di sostegno','Serve il provvedimento del giudice')}
+ <button type="button" class="btn ton" data-act="tessera">${ic('card',18)}Leggi la tessera sanitaria</button>
+ <div class="field"><label for="fn">Nome e cognome</label><input class="in" id="fn" value="${esc(f.n)}" autocomplete="off"></div><div class="field"><label for="fcf">Codice fiscale</label><input class="in mono" id="fcf" maxlength="16" value="${esc(f.cf)}" autocomplete="off" style="text-transform:uppercase"></div>
+ <p id="ferr" class="sm" style="color:var(--err);margin:0"></p><div class="sticky"><button class="btn">Continua</button></div></form>`}
+function vAddMin(){const f=S.addf;const fn=f.n.split(' ')[0];const ag=ageFromCf(f.cf);const born=ag?ag.b.getDate()+'/'+String(ag.b.getMonth()+1).padStart(2,'0')+'/'+ag.b.getFullYear():'';
+ return `<button class="crumb" data-act="addBack">${ic('chevL',16)}Chi aggiungi?</button>${ptitle('Conferma il legame','Passo 2 di 2 · '+esc(f.n)+(ag?', '+ag.a+' anni':''))}<div class="stack">
+ <div class="card">${item(`<span class="av">${f.n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase()}</span>`,esc(f.n),f.cf+(born?' · nato il '+born:''),'')}</div>
+ <label class="card check" style="padding:16px"><input type="checkbox" id="dich" ${f.dich?'checked':''}><span><b>Dichiaro di esercitare la responsabilità genitoriale su ${esc(f.n)}</b><br><span class="xs mut">Dichiarazione sostitutiva di certificazione. Testo e verifiche da validare con l’ASP.</span></span></label>
+ <b>Cosa potrai fare per ${esc(fn)}</b><div class="stack" style="gap:10px">${[['Prenotare visite ed esami','Con il tuo SPID o CIE'],['Ricevere conferme e promemoria','Sul tuo telefono'],['Vedere i referti di '+fn,'Fino ai 18 anni · regola da validare']].map(([a,b])=>`<div class="row" style="align-items:flex-start;gap:10px"><span style="color:var(--pri)">${ic('check',20)}</span><span><span style="display:block">${a}</span><span class="xs mut">${b}</span></span></div>`).join('')}</div>
+ <p id="ferr" class="sm" style="color:var(--err);margin:0"></p><div class="sticky"><button class="btn" data-act="addMinOk">Aggiungi ${esc(fn)}</button></div></div>`}
+function vAddAdult(){const f=S.addf;const fn=f.n.split(' ')[0];const ag=ageFromCf(f.cf);const tut=f.tipo==='tut';
+ const up=(k,t,s,file)=>`<div class="card"><div class="row" style="align-items:flex-start"><span style="color:${f[k]?'var(--ok)':'var(--pri)'}">${ic(f[k]?'check':'upload',20)}</span><span class="grow"><b style="display:block">${t}</b><span class="xs mut">${s}</span></span></div><div style="margin-top:10px">${f[k]?`<span class="chip ok">${esc(file)} · caricata</span>`:`<button class="chip" data-act="up" data-k="${k}" style="border:0;padding:7px 12px">Carica foto o PDF</button>`}</div></div>`;
+ return `<button class="crumb" data-act="addBack">${ic('chevL',16)}Chi aggiungi?</button>${ptitle(tut?'Tutela di '+fn:'Delega di '+fn,'Passo 2 di 2 · '+esc(f.n)+(ag?', '+ag.a+' anni':''))}<div class="stack">
+ <p class="mut" style="margin:0">${tut?'Per agire per una persona in tutela o con amministratore di sostegno serve il provvedimento del giudice.':'Per prenotare al posto di un adulto serve la sua delega firmata.'}</p>
+ ${tut?up('doc1','Provvedimento del giudice','Nomina del tutore o dell’amministratore di sostegno','provvedimento_'+fn.toLowerCase()+'.pdf'):up('doc1','Delega firmata da '+fn,'Modulo dell’ASP compilato e firmato','delega_'+fn.toLowerCase()+'.pdf')}
+ ${up('doc2','Documento d’identità di '+fn,'Fronte e retro','documento_'+fn.toLowerCase()+'.pdf')}
+ <b>Cosa può fare Marco per ${esc(fn)}</b><div class="card" style="padding:6px 16px">${[['pren','Prenotare visite ed esami',''],['conf','Ricevere conferme e promemoria',''],['ref','Vedere i referti','Solo se '+(tut?'il provvedimento':'la delega')+' lo prevede']].map(([k,a,b])=>`<label class="check"><input type="checkbox" data-aperm="${k}" ${f.perm[k]?'checked':''}><span>${a}${b?`<br><span class="xs mut">${b}</span>`:''}</span></label>`).join('')}</div>
+ <div class="note warn">${ic('clock',18)}<span>La Casa della Comunità verifica ${tut?'il provvedimento':'la delega'} entro 2 giorni lavorativi. Intanto puoi prenotare: in accettazione viene controllata con la tessera di ${esc(fn)}. Regole da validare con l’ASP.</span></div>
+ <p id="ferr" class="sm" style="color:var(--err);margin:0"></p><div class="sticky"><button class="btn" data-act="addAdOk">${tut?'Invia il provvedimento':'Invia la delega'}</button></div></div>`}
+function vConsensi(){return `${back('Consensi e privacy','')}<div class="stack"><div class="card"><label class="check"><input type="checkbox" checked disabled><span><b>Informativa privacy</b><br><span class="mut sm">Accettata il 16 dicembre 2026</span></span></label><label class="check"><input type="checkbox" checked disabled><span><b>Trattamento dei dati per la Casa della Comunità</b><br><span class="mut sm">Obbligatorio per usare l’app</span></span></label><label class="check"><input type="checkbox" data-cons="notif" ${S.cons.notif?'checked':''}><span><b>Notifiche sul telefono</b><br><span class="mut sm">Facoltativo</span></span></label></div><button class="btn out" data-act="export">Scarica i miei dati</button><button class="btn txt" data-act="delacc">Chiedi la cancellazione dell’account</button></div>`}
+function vImp(){const r=(id,t,s)=>`<label class="row" style="padding:10px 0"><span class="grow"><b>${t}</b><br><span class="mut sm">${s}</span></span><input type="checkbox" class="sw" data-notif="${id}" ${S.notif[id]?'checked':''} aria-label="${t}"></label>`;
+ return `${back('Impostazioni e notifiche','')}<div class="stack"><div class="lbl">NOTIFICHE SUL TELEFONO</div><div class="card">${r('pren','Conferme e promemoria','Prenotazioni e conferma a 24 ore')}${r('ric','Ricette','Quando il medico firma una ricetta')}${r('ref','Referti','Quando un referto è pronto')}${r('msg','Messaggi','Risposte del medico')}${r('dom','Visite a domicilio','Orari dell’infermiere')}</div><div class="lbl">EMAIL</div><div class="card">${r('email','Riepilogo via email','Conferme e promemoria anche via email')}</div><div class="lbl">SICUREZZA</div><div class="card">${item(icon('lock'),'Avvisi di sicurezza dell’account','Nuovo accesso o nuovo dispositivo · sempre attivi','')}<label class="row" style="padding:10px 0">${icon('face')}<span class="grow"><b>Sblocco con Face ID o impronta</b></span><input type="checkbox" class="sw" data-sw="bio" ${S.bio?'checked':''} aria-label="Sblocco biometrico"></label></div><p class="mut sm">Le notifiche non mostrano mai nomi di esami, farmaci o diagnosi.</p></div>`}
+
+// ---------- ONBOARDING (Figma «Onboarding 1/3 … 3/3»)
+const ONB=[['Dr.ssa Ferri · Messaggio','Ti aspetto giovedì, porta gli ultimi esami.','Il tuo medico, a portata di messaggio','Scrivi, ricevi risposte e tieni tutta la storia clinica in un solo posto.'],['Elettrocardiogramma · Centro Via Etnea','2,2 km · SSN · prima disponibilità domani','Cerca, confronta, prenota','Trova la struttura più adatta per distanza, disponibilità e valutazioni, e prenota in pochi tocchi.'],['Referti condivisi con il tuo medico','Decidi tu cosa, con chi e per quanto.','Tu decidi cosa condividere','I referti arrivano nell’app. Scegli tu con quale medico condividerli.']];
+function vOnb(){const i=S.onb;const o=ONB[i];return `<div class="onb"><div class="row sm"><span class="grow b">${i+1} di 3</span><button class="linkb" data-act="onbEnd">Salta</button></div><div class="onb-art"><span class="c1"></span><span class="c2"></span><div class="onb-card"><b>${esc(o[0])}</b><span class="sm mut">${esc(o[1])}</span></div></div>
+ <h1>${esc(o[2])}</h1><p class="mut" style="margin:0;font-size:17px">${esc(o[3])}</p><div class="dots">${[0,1,2].map(j=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><button class="btn" data-act="${i<2?'onbNext':'onbEnd'}">${i<2?'Continua':'Entra nell’app'}</button></div>`}
+
+// ---------- PUSH (Figma «Notifica push · Segnalazione del medico»)
+function showPush(){if(S.auth!=='in'||S.view||S.tab!=='home'||!S.verified)return;layer.innerHTML=`<button class="push" data-act="pushTap" role="alert"><div class="row xs mut b" style="width:100%">${markSvg().replace('width="30" height="30"','width="18" height="18"')}<span class="grow" style="text-align:left">RETE MEDICA</span><span>ora</span></div><b style="text-align:left">La Dott.ssa Ferri ti ha scritto</b><span class="sm" style="text-align:left">Il colesterolo LDL è in lieve aumento (142 mg/dL). Ti consigliamo un profilo lipidico e una visita cardiologica. Tocca per prenotare.</span></button>`;setTimeout(()=>{const x=document.querySelector('.push');if(x)x.remove()},9000)}
+
+// ---------- RENDER
+const app=document.getElementById('app'),layer=document.getElementById('layer');
+const TABS=[['home','Home','home'],['esami','Esami','cal'],['chat','Chat','msg'],['referti','Referti','file'],['avvisi','Avvisi','bell']];
+const ALIAS={prenota:'esami',salute:'referti',messaggi:'chat',profilo:'home'};
+const GATED=['chat','referti','avvisi'];
+function body(){if(S.view){const v=S.view.v;return ({gate:vGate,strutture:vStrutture,struttura:vStruttura,conf:vConfermata,booking:vBooking,ricetta:vRicetta,referto:vReferto,andamento:vAndamento,chat:vChat,avvisi:vAvvisi,fam:vFam,addfam:vAddFam,consensi:vConsensi,imp:vImp,dom:vDom,profilo:S.verified?vProfilo:vProfiloBase})[v]()}
+ if(!S.verified){if(GATED.includes(S.tab)){S.view={v:'gate',id:S.tab};return vGate()}if(S.tab==='home')return vHomeBase()}
+ return ({home:vHome,esami:vEsami,chat:vChatTab,referti:vReferti,avvisi:vAvvisi})[S.tab]()}
+function render(){if(S.auth!=='in'){app.innerHTML=vAccesso();return}
+ if(S.onb!=null){app.innerHTML=vOnb();return}
+ const n=unread();const badge=k=>k==='avvisi'&&n?`<i class="badge">${n}</i>`:'';
+ app.innerHTML=`<div class="shell"><nav class="side" aria-label="Menu"><div class="logo">${markSvg()}Rete<span>Medica</span></div>${TABS.map(([k,l,i])=>`<button class="nav" data-tab="${k}" ${S.tab===k&&!(S.view&&S.view.v==='profilo')?'aria-current="page"':''}>${ic(i)}${l}${badge(k)}</button>`).join('')}<button class="me" data-open="profilo" style="text-align:left;background:none;cursor:pointer">${av('me')}<div><b class="sm" style="display:block">${esc(P('me').n)}</b><span class="xs mut">${S.verified?'Entrato con SPID':'Da verificare'}</span></div></button></nav>
+ <main class="main" id="main">${body()}</main><nav class="tabs" aria-label="Schede">${TABS.map(([k,l,i])=>`<button class="tab" data-tab="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i,22)}${l}${badge(k)}</button>`).join('')}</nav></div>`;
+ if(S.view&&S.view.v==='andamento')drawChart();
+ if(S.tab==='chat'&&(!S.view||S.view.v==='chat')){const m=document.getElementById('msgs');m&&m.lastElementChild&&m.lastElementChild.scrollIntoView({block:'end'})}
+ if(S.tab==='home'&&!S.view&&!S.pushShown&&S.verified){S.pushShown=true;setTimeout(showPush,1800)}}
+let tId;function toast(t){clearTimeout(tId);const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.querySelectorAll('.toast').forEach(x=>x.remove());document.body.appendChild(d);tId=setTimeout(()=>d.remove(),3200)}
+function open(v,id){if(!S.verified&&(v==='fam'||v==='addfam'||v==='dom')){S.view={v:'gate',id:'fam'};render();window.scrollTo(0,0);return}if(v==='chat'){S.chatId=id;S.tab='chat';S.view=null;render();window.scrollTo(0,0);return}S.view={v,id};render();window.scrollTo(0,0)}
+function goTab(t){t=ALIAS[t]||t;if(!S.verified&&GATED.includes(t)){S.tab=t;S.view={v:'gate',id:t};render();window.scrollTo(0,0);return}S.tab=t;S.view=null;try{history.replaceState(null,'','#'+t)}catch(e){}render();window.scrollTo(0,0)}
+function startBook(svId,placeId,who,rx){const sv=svc(svId);let pid=placeId;if(!pid){pid=sv.at.includes('cdc1')?'cdc1':nearestAt(sv).id}S.bk={svc:svId,place:pid,who:who||'me',rx:S.verified?(rx||(S.rx.find(r=>r.svc===svId&&r.st==='Da prenotare')||{}).nre):null,slot:0};if(!S.verified)S.bk.who='me';bookDlg()}
+function dialog(t,s,okL,ok,cancelL='No, tienila',danger=true){layer.innerHTML=`<div class="ov c" data-close><div class="dlg" role="alertdialog"><h2 style="font-size:20px">${esc(t)}</h2><p class="mut" style="margin:0">${esc(s)}</p><button class="btn ${danger?'dng':''}" id="dok">${esc(okL)}</button><button class="btn txt" data-close>${esc(cancelL)}</button></div></div>`;document.getElementById('dok').onclick=()=>{layer.innerHTML='';ok()}}
+function banco(nre){layer.innerHTML=`<div class="banco" role="dialog" aria-label="Mostra al banco"><div class="row" style="width:min(440px,100%)"><h2 class="grow" style="font-size:22px">Mostra al banco</h2><button class="round" data-close aria-label="Chiudi" style="background:#eef0fb;border:0;color:#14182e">${ic('x')}</button></div><p style="margin:0;color:#5a5f78;width:min(440px,100%)">Mostra questo codice in farmacia o allo sportello della Casa della Comunità.</p><div class="box"><span class="lbl">NUMERO DI RICETTA (NRE)</span>${barcode(nre,110)}<b style="font:600 22px Sora">${fmtNre(nre)}</b><span class="lbl">CODICE FISCALE</span>${barcode('RSSMRC80A01Z999A',70)}<span class="mono">RSSMRC80A01Z999A</span></div><div class="note" style="width:min(440px,100%)">${ic('sun',18)}<span>Nell’app la luminosità va al massimo mentre il codice è aperto, e funziona anche senza connessione.</span></div></div>`}
+function setBookStatus(id,st){const b=S.bookings.find(x=>x.id===id);b.st=st;const a=S.avvisi.find(x=>x.go[1]===id);if(a)a.unread=false}
+function addPerson(f,attiva){const k='p'+Date.now();const ini=f.n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();const ag=ageFromCf(f.cf);
+ S.people[k]={n:f.n,s:f.n.split(' ')[0],i:ini,cf:f.cf,kind:f.tipo,rel:(f.tipo==='min'?'Figlio o figlia':f.tipo==='ad'?'Persona assistita':'In tutela')+(ag?' · '+ag.a+' anni':''),tag:f.tipo==='min'?'Genitore':'Delega attiva',st:attiva?'Attiva':'In attesa di conferma',exp:f.tipo==='min'?'fino ai 18 anni':'—',perm:{pren:true,ric:f.tipo==='min',ref:f.tipo==='min'||!!f.perm.ref,msg:f.tipo==='min'}};
+ if(!attiva){S.people[k].st='Attiva';S.people[k].tag='In verifica'}return k}
+function afterAdd(k,msg){S.addf=null;S.view=null;toast(msg);if(S.bk){S.bk.who=k;S.tab='esami';render();bookDlg()}else{S.view={v:'fam',id:k};render()}window.scrollTo(0,0)}
+
+
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function svcMatch(sv,q){if(!q)return true;const hay=norm(sv.n+' '+(sv.k||''));return norm(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w.length>5?w.slice(0,w.length-2):w))}
+function nearestAt(sv){return sv.at.map(place).sort((a,b)=>a.km-b.km)[0]}
+function vCalendario(){const b=S.book;const s=svc(b.svc);const y=b.y,m=b.m;const first=new Date(y,m,1);const lead=(first.getDay()+6)%7;const days=new Date(y,m+1,0).getDate();
+ const ok=d=>{const dt=new Date(y,m,d);return dt>OGGI&&s.d.includes(dt.getDay())&&!(m===11&&(d===24||d===25||d===31&&s.id==='car'))};
+ let cells=['L','M','M','G','V','S','D'].map(x=>`<span class="h">${x}</span>`).join('');for(let i=0;i<lead;i++)cells+='<span></span>';
+ for(let d=1;d<=days;d++){const a=ok(d),sel=b.d===d;cells+=`<button ${a?`data-day="${d}"`:'disabled'} class="${sel?'sel':a?'av':''}" aria-label="${d} ${MESI[m]}${a?' disponibile':''}">${d}</button>`}
+ const slots=['09:00','09:30','10:30','11:00','12:00'].filter((h,i)=>b.d?((b.d+i)%3!==0):true);
+ return `${back(s.n,'prenota')}<div class="stack"><div class="pills"><span class="chip" style="padding:8px 14px">Per ${esc(P(b.who).n)}</span><button class="chip mutd" style="padding:8px 14px;border:1px solid var(--line)" data-open="strutture">${esc(place(b.place||S.place).n)} · cambia</button></div>
+ <div class="note">${ic('info',18)}<span>${s.id==='car'||s.id==='ecg'?'Il cardiologo è presente il martedì e il giovedì.':'Mostriamo solo i giorni in cui la prestazione è disponibile.'} I giorni evidenziati hanno posti liberi.</span></div>
+ <div class="card"><div class="row" style="margin-bottom:8px"><button class="round" data-mon="-1" aria-label="Mese precedente" ${y===2026&&m===11?'disabled style="opacity:.4"':''}>${ic('chevL',18)}</button><b class="grow" style="text-align:center;font-family:Sora">${MESI[m][0].toUpperCase()+MESI[m].slice(1)} ${y}</b><button class="round" data-mon="1" aria-label="Mese successivo" ${y===2027?'disabled style="opacity:.4"':''}>${ic('chevR',18)}</button></div><div class="cal">${cells}</div></div>
+ ${b.d?`<div class="lbl">ORARI LIBERI · ${dlabel(new Date(y,m,b.d)).toUpperCase()}</div><div class="pills">${slots.map(h=>`<button class="pill" aria-pressed="${b.h===h}" data-slot="${h}">${h}</button>`).join('')}</div>`:'<p class="mut sm">Scegli un giorno per vedere gli orari liberi.</p>'}
+ <div class="sticky"><button class="btn" data-act="toRiep" ${b.d&&b.h?'':'disabled style="opacity:.45"'}>Continua</button></div></div>`}
+const CFODD={0:1,1:0,2:5,3:7,4:9,5:13,6:15,7:17,8:19,9:21,A:1,B:0,C:5,D:7,E:9,F:13,G:15,H:17,I:19,J:21,K:2,L:4,M:18,N:20,O:11,P:3,Q:6,R:8,S:12,T:14,U:16,V:10,W:22,X:25,Y:24,Z:23};
+function cfCheck(x){let t=0;for(let k=0;k<15;k++){const c=x[k];t+=(k%2===0)?CFODD[c]:(/\d/.test(c)?+c:c.charCodeAt(0)-65)}return String.fromCharCode(65+t%26)}
+function cfValid(cf){cf=cf.toUpperCase();return /^[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/.test(cf)&&cfCheck(cf)===cf[15]}
+function cfDemo(){const b='RSSMRC80A01Z999';return b+cfCheck(b)}
+function faceId(){const o=document.createElement('div');o.className='faceov';o.innerHTML=`<div class="facebox" role="status">${ic('face',56)}<span>Face ID</span></div>`;document.body.appendChild(o);
+ setTimeout(()=>{const fb=o.querySelector('.facebox');fb.classList.add('ok');fb.innerHTML=`${ic('check',56)}<span>Riconosciuto</span>`},1100);
+ setTimeout(()=>{o.remove();const lu=S.lastUser;S.verified=lu?lu.verified!==false:true;S.auth='in';S.tab='home';S.view=null;render();window.scrollTo(0,0)},1700)}
+let BACKUP=null;
+function startUnverified(f){BACKUP={bookings:S.bookings,people:S.people,convs:S.convs,avvisi:S.avvisi};const ini=((f.n[0]||'')+(f.c[0]||'')).toUpperCase();
+ S.people={me:{n:f.n+' '+f.c,s:f.n,i:ini,rel:'Il tuo profilo',st:'Attiva'}};S.bookings=[];S.who='all';S.pf='all';S.acct={e:f.e,cf:f.cf.toUpperCase(),via:f.via};
+ S.verified=false;S.lastUser={n:S.people.me.n,s:f.n,i:ini,verified:false};S.pushShown=true;S.auth='in';S.tab='home';S.view=null;S.onb=0;render();window.scrollTo(0,0);toast('Account creato. Benvenuto, '+f.n+'!')}
+function verifyDone(){if(BACKUP){const me=S.people.me;S.people=BACKUP.people;S.people.me=Object.assign({},S.people.me,{n:me.n,s:me.s,i:me.i});S.bookings=BACKUP.bookings.concat(S.bookings);BACKUP=null}S.verified=true;S.lastUser={n:P('me').n,s:P('me').s,i:P('me').i,verified:true}}
+const verifyBtns=`<button class="spid-btn" data-act="verifySpid"><span class="spid-ico"><img src="idp/spid-ico-circle-bb.svg" alt=""></span><span>Verifica con SPID</span></button><button class="spid-btn cie" data-act="verifyCie"><span class="spid-ico"><img src="idp/Logo_CIE_ID.svg" alt=""></span><span>Verifica con CIE</span></button>`;
+function vGate(){const what={chat:['Chat','Per scrivere al tuo medico'],referti:['Referti e cartelle','Per vedere i tuoi referti e le tue ricette'],salute:['Ricette e referti','Per vedere le tue ricette e i tuoi referti'],messaggi:['Messaggi','Per scrivere al tuo medico di base'],avvisi:['Avvisi','Per ricevere avvisi su ricette, referti e messaggi'],fam:['Familiari','Per gestire la salute di un familiare']}[S.view.id]||['Dati sanitari','Per vedere i tuoi dati sanitari'];
+ return `${S.view.id==='fam'?back(what[0],''):ptitle(what[0],'')}<div class="gate"><span class="ico" style="width:72px;height:72px">${ic('shield',34)}</span><h2 style="font-size:22px">Verifica la tua identità, una sola volta</h2><p class="mut" style="margin:0;max-width:44ch">${what[1]} serve SPID o CIE: è la regola per tutti i servizi sanitari online. Dopo la verifica entri con Face ID come sempre.</p>
+ <div class="stack" style="width:100%;max-width:420px">${verifyBtns}</div><p class="xs mut" style="margin:0">Le credenziali le inserisci solo nella pagina del tuo gestore. <a href="https://www.spid.gov.it/cos-e-spid/come-attivare-spid/" target="_blank" rel="noopener">Non hai SPID?</a></p></div>`}
+function vHomeBase(){const next=S.bookings.filter(b=>b.st!=='Disdetta').sort((a,b)=>a.date-b.date)[0];
+ return `${bigHead()}<div class="stack" style="margin-top:16px">
+ <div class="verify-card"><div class="row" style="align-items:flex-start">${icon('shield')}<span class="grow"><b style="display:block">Completa il tuo profilo</b><span class="sm mut">Verifica la tua identità con SPID o CIE per vedere referti e ricette, scrivere al tuo medico e prenotare per i familiari.</span></span></div>${verifyBtns}</div>
+ ${next?`<div class="card"><div class="lbl">PROSSIMA VISITA</div>${item(`<span class="ico sq">${ic('cal')}</span>`,dshort(next.date)+', '+hh(next.date),esc(svc(next.svc).n)+' · '+esc(place(next.place||'cdc1').n),chip(next.st),`data-open="booking" data-id="${next.id}"`)}</div>`:''}
+ <button class="hcard" data-open="struttura" data-id="cdc1">${icon('home','sq bl')}<span class="grow"><b>La tua Casa della Comunità</b><span class="xs mut">Catania Centro · ${fmt1(place('cdc1').rm[0])} su 5</span></span>${ic('chevR',18)}</button>
+ <button class="hcard" data-open="strutture">${icon('search','sq bl')}<span class="grow"><b>Strutture vicino a te</b><span class="xs mut">Case della Comunità e centri accreditati</span></span>${ic('chevR',18)}</button></div>`}
+function vProfiloBase(){const a=S.acct||{};return `${back('Profilo','')}<div class="stack"><div class="card">${item(av('me'),esc(P('me').n),esc(a.e||'')+' · CF '+esc((a.cf||'').slice(0,6))+'•••••',chip('Da verificare','pen'),'')}</div>
+ <div class="verify-card"><b>Verifica la tua identità</b><span class="sm mut">Sblocca ricette, referti, messaggi e familiari.</span>${verifyBtns}</div>
+ <div class="lbl">LA MIA FAMIGLIA</div><div class="card">${item(icon('users'),'Aggiungi un familiare','Disponibile dopo la verifica con SPID o CIE',ic('lock',18),'data-open="gate" data-id="fam"')}</div>
+ <div class="card">${item(icon('lock'),'Consensi e privacy','',undefined,'data-open="consensi"')}${item(icon('gear'),'Impostazioni e notifiche','',undefined,'data-open="imp"')}${item(icon('out'),'Esci','',undefined,'data-act="logout"')}</div></div>`}
+
+function sendMsg(t,att){const c=S.convs.find(x=>x.id===S.chatId);const now=new Date();c.msgs.push({me:true,t,at:att,time:hh(now)});render();
+ setTimeout(()=>{if(S.tab==='chat'&&!S.view&&S.chatId===c.id){c.msgs.push({me:false,t:'Messaggio ricevuto. '+c.doc+' risponde in giornata, dal lunedì al venerdì. Per le urgenze chiama il 112.',time:hh(new Date())+' · risposta automatica'});render()}},1400)}
+// ---------- EVENTI
+document.addEventListener('click',e=>{const t=e.target.closest('[data-sugg],[data-sft],[data-place],[data-idp],[data-cie],[data-act],[data-tab],[data-go],[data-open],[data-back],[data-pick],[data-offer],[data-day],[data-slot],[data-mon],[data-conf],[data-nopuo],[data-sposta],[data-disdici],[data-es],[data-sort],[data-reff],[data-chat],[data-pf],[data-perwho],[data-avv],[data-tipo],[data-close]');if(!t)return;const d=t.dataset;
+ if(d.close!==undefined&&(e.target===t||t.tagName==='BUTTON')){layer.innerHTML='';S.bk=null;return}
+ if(d.idp){const x=IDPS.find(z=>z[0]===d.idp);S.redir={name:x[1],logo:`idp/spid-idp-${x[0]}.svg`};S.step='a2r';render();window.scrollTo(0,0);return}
+ if(d.cie){S.redir={cie:true,how:d.cie,name:d.cie==='app'?'l’app CieID':'la tua CIE',logo:'idp/Logo_CIE_ID.svg'};S.step='a2r';render();window.scrollTo(0,0);return}
+ if(d.sugg){S.q=d.sugg;const qi=document.getElementById('q');if(qi)qi.value=d.sugg;refreshRes();return}
+ if(d.sft){S.sf.tipo=d.sft;render();return}
+ if(d.place){S.placeF=d.place;S.q='';S.view=null;S.tab='esami';S.esTab='cerca';render();window.scrollTo(0,0);return}
+ if(d.tab){goTab(d.tab);return}
+ if(d.go){layer.innerHTML='';if(d.go==='addfam'){if(!S.verified){open('gate','fam');return}S.addf=null;S.bk=null;open('addfam')}else goTab(d.go);return}
+ if(d.open){layer.innerHTML='';open(d.open,d.id);return}
+ if(d.back!==undefined){if(S.auth!=='in'&&S.verifyReturn&&(d.back==='a1'||d.back==='')){S.auth='in';S.verifyReturn=null;if(S.redir&&S.redir.t)clearTimeout(S.redir.t);S.redir=null;render();return}if(S.auth!=='in'){if(S.redir&&S.redir.t)clearTimeout(S.redir.t);S.step=d.back||'a1';render();window.scrollTo(0,0);return}
+  if(S.view&&S.view.v==='addfam'&&S.bk){S.view=null;S.tab='esami';render();perSheet();return}S.view=null;render();window.scrollTo(0,0);return}
+ if(d.es){S.esTab=d.es;render();return}
+ if(d.sort){S.esSort=d.sort;render();return}
+ if(d.reff){S.refF=d.reff;render();return}
+ if(d.chat){S.chatId=d.chat;render();return}
+ if(d.pf){S.pf=d.pf;render();return}
+ if(d.perwho){S.bk.tmp=d.perwho;S.bk.draw();return}
+ if(d.offer){const [sv,pl]=d.offer.split('|');startBook(sv,pl,S.prenFor||'me');return}
+ if(d.pick){layer.innerHTML='';const sv=svc(d.pick);if(S.view&&S.view.v!=='strutture'){S.view=null;S.tab='esami';S.esTab='cerca';render()}
+  if(t.closest('#indBlock')||d.pick==='lip'){S.q=sv.n.split(' (')[0];S.esSort='dist';S.esTab='cerca';S.view=null;S.tab='esami';render();window.scrollTo(0,0);toast('Strutture dove fare: '+sv.n.split(' (')[0]);return}
+  startBook(d.pick,null,d.forwho);return}
+ if(d.day){S.book.d=+d.day;S.book.h=null;render();return}
+ if(d.slot){S.book.h=d.slot;render();return}
+ if(d.mon){const b=S.book;b.m+=+d.mon;if(b.m>11){b.m=0;b.y++}if(b.m<0){b.m=11;b.y--}b.d=null;b.h=null;render();return}
+ if(d.conf){const b=S.bookings.find(x=>x.id===d.conf);setBookStatus(d.conf,'Confermata');layer.innerHTML='';toast('Presenza confermata: '+dshort(b.date)+' alle '+hh(b.date)+'.');render();return}
+ if(d.nopuo){layer.innerHTML='';dialog('Non puoi venire?','Disdiciamo l’appuntamento e liberiamo l’orario per chi è in attesa.','Sì, disdici',()=>{setBookStatus(d.nopuo,'Disdetta');toast('Appuntamento disdetto: l’orario è di nuovo libero.');render()});return}
+ if(d.disdici){const b=S.bookings.find(x=>x.id===d.disdici);dialog('Disdire '+(b.who==='me'?'la prenotazione':'la prenotazione di '+P(b.who).s)+'?','L’orario di '+dlabel(b.date).toLowerCase()+' alle '+hh(b.date)+' torna libero per chi è in attesa. Puoi prenotare di nuovo quando vuoi.','Sì, disdici',()=>{b.st='Disdetta';toast('Prenotazione disdetta.');render()});return}
+ if(d.sposta){const b=S.bookings.find(x=>x.id===d.sposta);S.bk={svc:b.svc,place:b.place||'cdc1',who:b.who,slot:0,move:b.id};bookDlg();return}
+ if(d.avv){const a=S.avvisi.find(x=>x.id===d.avv);a.unread=false;open(a.go[0],a.go[1]);return}
+ if(d.tipo){const f=S.addf;f.tipo=d.tipo;f.n=document.getElementById('fn').value;f.cf=document.getElementById('fcf').value.toUpperCase();render();return}
+ const a=d.act;
+ if(a==='faceid'){faceId()}
+ else if(a==='signup'){S.step='a0m';render();window.scrollTo(0,0)}
+ else if(a==='notme'){S.lastUser=null;render()}
+ else if(a==='social'){S.prov=t.dataset.prov;S.step='a0s';render();setTimeout(()=>{if(S.step!=='a0s')return;S.su=S.prov==='apple'?{via:'apple',n:'Marco',c:'Rossi',e:'k7m2xq9p@privaterelay.appleid.com',cf:'',priv:false}:{via:'google',n:'Marco',c:'Rossi',e:'marco.rossi@example.com',cf:'',priv:false};S.step='a0';render()},1500)}
+ else if(a==='signupEmail'){S.su={via:'email',n:'',c:'',e:'',cf:'',priv:false};S.step='a0';render()}
+ else if(a==='demoCf'){const f=S.su;f.n=document.getElementById('su-n').value||'Marco';f.c=document.getElementById('su-c').value||'Rossi';f.e=document.getElementById('su-e').value||'marco.rossi@example.com';f.cf=cfDemo();f.priv=true;render();const pw=document.getElementById('su-p');if(pw)pw.value='esempio123'}
+ else if(a==='demoCode'){document.getElementById('code').value='482913'}
+ else if(a==='verifySpid'||a==='verifyCie'){S.verifyReturn={tab:S.tab};S.auth='out';IDP_ORDER=null;S.step=a==='verifySpid'?'a2':'a2c';render();window.scrollTo(0,0)}
+ else if(a==='spid'){IDP_ORDER=null;S.step='a2';render()}else if(a==='cie'){S.step='a2c';render()}
+ else if(a==='goRedir'){S.redir.busy=true;render();S.redir.t=setTimeout(()=>{S.redir=null;if(S.verifyReturn){const r=S.verifyReturn;S.verifyReturn=null;verifyDone();S.auth='in';S.tab=r.tab;S.view=null;render();window.scrollTo(0,0);toast('Identità verificata: ora vedi referti, chat e avvisi.')}else{S.step='a3';render();toast('Ti abbiamo riconosciuto con la tua identità digitale.')}},1800)}
+ else if(a==='cancelRedir'){clearTimeout(S.redir.t);S.redir.busy=false;render()}
+ else if(a==='cons'){if(S.cons.priv&&S.cons.dati){S.step='a4';render()}}
+ else if(a==='enter'){S.verified=true;S.lastUser={n:P('me').n,s:P('me').s,i:P('me').i,verified:true};S.auth='in';S.tab='home';S.onb=0;render();window.scrollTo(0,0)}
+ else if(a==='onbNext'){S.onb++;render()}
+ else if(a==='onbEnd'){S.onb=null;S.tab='home';S.view=null;render();window.scrollTo(0,0)}
+ else if(a==='pushTap'){layer.innerHTML='';const r=S.avvisi.find(x=>x.id==='n6');if(r)r.unread=false;open('referto','r1')}
+ else if(a==='video')toast('La televisita si apre qui 10 minuti prima dell’orario.');
+ else if(a==='ter'){S.ter.taken=!S.ter.taken;toast(S.ter.taken?'Segnata come presa alle '+hh(new Date())+'.':'Segnata come da prendere.');render()}
+ else if(a==='showAll'){S.showAll=true;refreshRes()}
+ else if(a==='clearPlace'){S.placeF=null;render()}
+ else if(a==='perAltro'){if(!S.verified){layer.innerHTML='';open('gate','fam');return}perSheet()}
+ else if(a==='perOk'){S.bk.who=S.bk.tmp;bookDlg()}
+ else if(a==='perNuovo'){layer.innerHTML='';S.addf=null;S.view={v:'addfam'};render();window.scrollTo(0,0)}
+ else if(a==='prenFor'){const k=S.view.id;S.view=null;S.tab='esami';S.esTab='cerca';S.prenFor=k;render();window.scrollTo(0,0);toast('Scegli l’esame: prenoti per '+P(k).s+'.')}
+ else if(a==='bkOk'){const k=S.bk;const sel=document.getElementById('bslot');const dt=firstSlots(svc(k.svc),place(k.place),6)[+(sel?sel.value:0)];layer.innerHTML='';let rec;
+  if(k.move){rec=S.bookings.find(x=>x.id===k.move);rec.date=dt;rec.st='Confermata';S.bk=null;S.view={v:'booking',id:rec.id};render();toast('Prenotazione spostata.');return}
+  rec={id:'b'+Date.now(),place:k.place,who:k.who,svc:k.svc,date:dt,st:'Confermata',code:'PR-'+Math.random().toString(36).slice(2,7).toUpperCase(),room:'Ambulatorio 2'};S.bookings.push(rec);if(k.rx){const r=S.rx.find(x=>x.nre===k.rx);if(r&&r.who===k.who)r.st='Prenotata'}S.bk=null;S.prenFor=null;S.view={v:'conf',id:rec.id};render();window.scrollTo(0,0)}
+ else if(a==='toMie'){S.tab='esami';S.esTab='mie';S.view=null;render()}
+ else if(a==='ical')addToCal();
+ else if(a==='banco'){banco(S.view.id)}
+ else if(a==='pdf')toast('Il PDF firmato dalla struttura si apre qui.');
+ else if(a==='readall'){S.avvisi.forEach(x=>x.unread=false);render()}
+ else if(a==='smsGio'){S.domDone=false;toast('Abbiamo mandato un SMS a Giovanni con l’orario della visita.')}
+ else if(a==='tessera'){const f=S.addf;const demo={min:['Sara Rossi','RSSSRA18A52Z999D'],ad:['Rosa Greco','GRCRSO50C44Z999F'],tut:['Paolo Rossi','RSSPLA75E20Z999L']}[f.tipo];f.n=demo[0];f.cf=demo[1];render();toast('Tessera letta: '+demo[0]+'.')}
+ else if(a==='addBack'){S.addf.step=1;render()}
+ else if(a==='up'){S.addf[t.dataset.k]=true;render()}
+ else if(a==='addMinOk'){const f=S.addf;if(!document.getElementById('dich').checked){document.getElementById('ferr').textContent='Serve la dichiarazione di responsabilità genitoriale.';return}const k=addPerson(f,true);afterAdd(k,f.n.split(' ')[0]+' è nella tua famiglia.')}
+ else if(a==='addAdOk'){const f=S.addf;if(!f.doc1||!f.doc2){document.getElementById('ferr').textContent=f.tipo==='tut'?'Carica il provvedimento e il documento d’identità.':'Carica la delega firmata e il documento d’identità.';return}const k=addPerson(f,false);afterAdd(k,(f.tipo==='tut'?'Provvedimento inviato':'Delega inviata')+': la verifica richiede fino a 2 giorni lavorativi.')}
+ else if(a==='logout'){dialog('Vuoi uscire?','Per rientrare userai Face ID oppure il tuo account.','Esci',()=>{S.lastUser={n:P('me').n,s:P('me').s,i:P('me').i,verified:S.verified};S.auth='out';S.step='a1';S.view=null;S.placeF=null;S.q='';S.esTab='cerca';render()},'Resta',false)}
+ else if(a==='revoca'){const k=S.view.id;dialog(P(k).tag==='Genitore'?'Togliere '+P(k).s+' dalla famiglia?':'Revocare la delega?','Non potrai più prenotare né vedere i dati di '+P(k).n+'.','Conferma',()=>{delete S.people[k];S.view={v:'profilo'};toast('Fatto.');render()})}
+ else if(a==='simConf'){P('anna').st='Attiva';P('anna').tag='Delega attiva';P('anna').exp='31 dicembre 2027';P('anna').perm={pren:true,ric:true,ref:true,msg:true};toast('Anna ha confermato la delega con il suo SPID.');render()}
+ else if(a==='export')toast('Prepariamo i tuoi dati e ti avvisiamo quando sono pronti.');
+ else if(a==='delacc')dialog('Cancellare l’account?','Chiederemo alla Casa della Comunità di chiudere il tuo accesso. I dati sanitari restano nel fascicolo come previsto dalla legge.','Invia la richiesta',()=>toast('Richiesta inviata.'),'Annulla');
+});
+function refreshRes(){const l=offers();const el=document.getElementById('svcList');if(el)el.innerHTML=resList(l,S.showAll||S.q?l:l.slice(0,6));const ib=document.getElementById('indBlock');if(ib)ib.style.display=S.q?'none':''}
+document.addEventListener('change',e=>{const t=e.target;const d=t.dataset;if(t.hasAttribute('data-sfacc')){S.sf.acc=t.checked;render();return}if(t.id==='ssort'){S.sf.sort=t.value;render();return}
+ if(t.id==='bslot'&&S.bk){S.bk.slot=+t.value;return}
+ if(d.cons){S.cons[d.cons]=t.checked;if(S.auth!=='in')render();return}
+ if(d.share){const r=S.refs.find(x=>x.id===d.share);r.share=t.checked;toast(t.checked?'Condiviso con la Dr.ssa Ferri.':'Non più condiviso con la Dr.ssa Ferri.');return}
+ if(d.aperm){S.addf.perm[d.aperm]=t.checked;return}
+ if(d.sw==='bio')S.bio=t.checked;if(d.sw==='cnotif')S.cons.notif=t.checked;
+ if(d.notif)S.notif[d.notif]=t.checked;
+ if(d.perm){const p=P(S.view.id);p.perm[d.perm]=t.checked;toast(t.checked?'Permesso attivato.':'Permesso tolto.')}
+ if(t.id==='att'&&t.files[0]){sendMsg('',t.files[0].name)}
+ if(t.id==='dich')S.addf.dich=t.checked;});
+document.addEventListener('input',e=>{if(e.target.id==='sq'){S.sf.q=e.target.value;const c=document.querySelector('.stack[style*="gap:10px"]');if(c){const l=plist();c.innerHTML=l.map(pcard).join('')||'<p class="mut">Nessuna struttura con questi filtri.</p>'}return}if(e.target.id==='q'){S.q=e.target.value;refreshRes()}});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='signup'){const f=S.su,g=id=>document.getElementById(id);f.n=g('su-n').value.trim();f.c=g('su-c').value.trim();f.e=g('su-e').value.trim();f.cf=g('su-cf').value.trim().toUpperCase();f.priv=g('su-priv').checked;const pw=g('su-p');const err=g('su-err');
+  if(!f.n||!f.c){err.textContent='Scrivi nome e cognome.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.e)){err.textContent='Controlla l’indirizzo email.';return}if(pw&&pw.value.length<8){err.textContent='La password deve avere almeno 8 caratteri.';return}
+  if(!cfValid(f.cf)){err.textContent='Il codice fiscale non è valido: controlla le 16 lettere e cifre sulla tessera sanitaria.';return}if(!f.priv){err.textContent='Per continuare serve accettare l’informativa privacy e i termini.';return}
+  if(f.via==='email'){S.step='a0c';render();return}startUnverified(f);return}
+ if(e.target.id==='su-code'){const v=document.getElementById('code').value.trim();if(!/^\d{6}$/.test(v)){document.getElementById('code-err').textContent='Il codice ha 6 cifre.';return}startUnverified(S.su);return}
+ if(e.target.id==='comp'){const i=document.getElementById('txt');if(i.value.trim())sendMsg(i.value.trim());return}
+ if(e.target.id==='addf'){const f=S.addf;f.n=document.getElementById('fn').value.trim();f.cf=document.getElementById('fcf').value.trim().toUpperCase();const err=document.getElementById('ferr');
+  if(f.n.split(' ').filter(Boolean).length<2){err.textContent='Scrivi nome e cognome.';return}if(!/^[A-Z0-9]{16}$/.test(f.cf)){err.textContent='Il codice fiscale ha 16 caratteri, lettere e numeri.';return}
+  const ag=ageFromCf(f.cf);if(f.tipo==='min'&&ag&&ag.a>=18){err.textContent='Dal codice fiscale risulta maggiorenne: scegli «Persona adulta che assisti».';return}if(f.tipo!=='min'&&ag&&ag.a<18){err.textContent='Dal codice fiscale risulta minorenne: scegli «Figlio o figlia minorenne».';return}
+  f.step=2;render();window.scrollTo(0,0)}});
+function addToCal(){const b=S.bookings.find(x=>x.id===S.view.id);if(!b)return;if(window.self!==window.top){toast('Apri l’app installata sul telefono per salvarlo nel Calendario.');return}const f=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';const e=new Date(b.date.getTime()+30*60000);const p=place(b.place||'cdc1');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rete Medica//IT','BEGIN:VEVENT','UID:'+b.code+'@retemedicaitalia.it','DTSTART:'+f(b.date),'DTEND:'+f(e),'SUMMARY:'+svc(b.svc).n+' · '+P(b.who).s,'LOCATION:'+p.n+' · '+p.addr,'DESCRIPTION:Codice prenotazione '+b.code+'. Porta la tessera sanitaria.','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Promemoria','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ try{const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='prenotazione-'+b.code+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(err){toast('Non riesco ad aprire il calendario su questo dispositivo.')}}
+
+setInterval(()=>{if(S.view&&S.view.v==='riep'){const t=document.getElementById('timer');if(t){const left=Math.max(0,S.book.until-Date.now());if(!left){render();return}t.querySelector('span').innerHTML=`Teniamo questo orario per te ancora <b>${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,'0')}</b> minuti.`}}},1000);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(S.auth==='in'&&TABS.some(x=>x[0]===h)&&(h!==S.tab||S.view)){S.tab=h;S.view=null;render()}});
+const ro=new ResizeObserver(()=>{if(S.view&&S.view.v==='andamento')drawChart()});ro.observe(document.body);
+render();
+function installHint(){
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const standalone=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ let seen=false;try{seen=localStorage.getItem('rm-install-hint')==='1'}catch(e){}
+ if(!ios||standalone||seen)return;
+ const d=document.createElement('div');d.className='install';d.setAttribute('role','note');
+ d.innerHTML='<div style="flex:1"><b>Installa l’app sull’iPhone</b>Tocca <svg class="share" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Condividi"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> Condividi, poi <b style="display:inline">Aggiungi alla schermata Home</b>.</div><button aria-label="Chiudi">'+ic('x',16)+'</button>';
+ d.querySelector('button').onclick=()=>{d.remove();try{localStorage.setItem('rm-install-hint','1')}catch(e){}};
+ document.body.appendChild(d);
+}
+setTimeout(installHint,900);
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+}
+</script>
+</body>
+</html>

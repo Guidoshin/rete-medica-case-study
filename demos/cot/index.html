@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rete Medica · Area COT</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Area COT di Rete Medica: accesso per la Centrale Operativa Territoriale con email aziendale e codice, richiesta account, cruscotto delle segnalazioni e transizioni ospedale-territorio, valutazione multidimensionale UVM con piano assistenziale, posti in Ospedale di Comunità, RSA, hospice e assistenza domiciliare.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M20%202.5L35%207.5V19C35%2028%2028.5%2034.5%2020%2038C11.5%2034.5%205%2028%205%2019V7.5L20%202.5Z%22%20fill%3D%22%233B4BA8%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5FB;--surface:#FFFFFF;--surface-2:#F2F1F8;--surface-3:#E9E8F2;--line:#E2E4EE;--fg:#1B1B23;--muted:#5E6176;--faint:#8A8DA0;
+--primary:#3B4BA8;--primary-hover:#30409A;--primary-fg:#FFFFFF;--primary-soft:#ECEEFB;--primary-ink:#1E2A6E;
+--red:#C8312F;--red-soft:#FDE2DE;--red-ink:#8C1D18;--amber:#B86E00;--amber-soft:#FFF0D2;--amber-ink:#5C3D00;--green:#12805C;--green-soft:#D7F3DE;--green-ink:#0B5E43;--grey-soft:#ECEDF3;--grey-ink:#4A4D60;
+--scrim:rgba(10,18,56,.46);--shadow:0 1px 2px rgba(22,26,60,.05),0 8px 24px rgba(22,26,60,.06);--shadow-lg:0 20px 50px rgba(14,18,50,.22);
+--f-display:'Sora','Segoe UI',system-ui,sans-serif;--f-body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,monospace;--r-sm:8px;--r:12px;--r-lg:16px;--r-xl:20px}
+*{box-sizing:border-box;min-width:0}svg{flex:none}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-body)}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-.01em;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid rgba(59,75,168,.35);outline-offset:2px}
+.mut{color:var(--muted)}.faint{color:var(--faint)}.sm{font-size:13.5px}.xs{font-size:12.5px}.b{font-weight:600}.mono{font-family:var(--f-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:var(--r);border:1px solid transparent;background:var(--primary);color:#fff;font-weight:600}
+.btn:hover{background:var(--primary-hover)}.btn.sec{background:var(--surface);border-color:var(--line);color:var(--primary-ink)}.btn.sec:hover{background:var(--surface-2)}
+.btn.ghost{background:none;color:var(--primary);padding:0 8px}.btn.full{width:100%}.btn.sm{min-height:34px;padding:0 12px;font-size:13.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px}
+.card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.card-head h2{font-size:17px}.card-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}.card-head .sp{margin-left:auto}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-weight:600;font-size:13.5px}
+.in{min-height:42px;border:1px solid #C9CCDA;border-radius:10px;background:var(--surface);padding:8px 12px;width:100%}
+.in:focus{border-color:var(--primary);outline:3px solid rgba(59,75,168,.15)}
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.t-red{background:var(--red-soft);color:var(--red-ink)}.t-amber{background:var(--amber-soft);color:var(--amber-ink)}.t-green{background:var(--green-soft);color:var(--green-ink)}.t-grey{background:var(--grey-soft);color:var(--grey-ink)}.t-blue{background:var(--primary-soft);color:var(--primary-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px}
+.chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.note{display:flex;gap:10px;background:var(--primary-soft);color:var(--primary-ink);border-radius:var(--r);padding:12px 14px;font-size:13.5px}
+.note.ai{background:linear-gradient(135deg,#EEF0FB,#F3ECFB);border:1px solid #DCD9F3}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.kpi .v{font:700 28px/1.1 var(--f-display);margin:6px 0 2px}.kpi .l{font-size:13px;color:var(--muted);font-weight:600}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em;background:var(--surface-2)}
+tbody tr{cursor:pointer}tbody tr:hover{background:#FAFAFE}.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.pri{width:10px;height:10px;border-radius:50%;display:inline-block}.p-u{background:var(--red)}.p-b{background:var(--amber)}.p-p{background:var(--primary)}
+/* login */
+.lg{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:900px){.lg{grid-template-columns:1fr}.lg .hero{display:none}}
+.lg .hero{background:linear-gradient(140deg,#24318A,#3B4BA8 55%,#0B6FA4);color:#F3F5FF;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.lg .hero h1{font-size:38px;color:#fff;max-width:14ch}.lg .hero ul{padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;margin:24px 0 0}
+.lg .hero li{display:flex;gap:10px;align-items:flex-start;opacity:.95}.lg .hero li span{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:12px}
+.lg .form{display:flex;align-items:center;justify-content:center;padding:32px}.lg .box{width:min(420px,100%);display:flex;flex-direction:column;gap:16px}
+.brandrow{display:flex;align-items:center;gap:10px;font:700 19px var(--f-display)}.brandrow b{color:var(--primary)}
+.otp{display:flex;gap:8px}.otp input{width:48px;height:56px;text-align:center;font:600 22px var(--f-mono);border:1px solid #C9CCDA;border-radius:10px}
+/* shell */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px;padding:18px 12px;overflow-y:auto}
+.ctx{margin:4px 6px 14px;padding:10px 12px;border-radius:var(--r);background:var(--primary-soft);color:var(--primary-ink);font-size:13px}.ctx b{display:block;font-size:14px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:10px;padding:9px 10px;color:var(--muted);font-weight:600;text-align:left}
+.nav:hover{background:var(--surface-2)}.nav[aria-current=page]{background:var(--primary-soft);color:var(--primary-ink)}.nav .cnt{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;font-size:11.5px;padding:0 7px;line-height:19px}
+.grp{font-size:11.5px;font-weight:600;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin:12px 10px 4px}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid var(--line)}.av{width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.av.s{width:28px;height:28px;font-size:11.5px;background:var(--primary-soft);color:var(--primary-ink)}
+main{padding:26px 32px 56px;max-width:1320px}
+.top{display:flex;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}.top h1{font-size:27px}.top .sp{margin-left:auto;display:flex;gap:8px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:4px}.crumb button{border:0;background:none;color:var(--primary);padding:0;font-weight:600}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:26px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.tl li::before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--line)}.tl li:last-child::before{display:none}
+.tl .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--grey-soft);color:var(--grey-ink)}
+.tl .done .dot{background:var(--green-soft);color:var(--green-ink)}.tl .now .dot{background:var(--primary);color:#fff}
+.bar{height:10px;border-radius:5px;background:var(--surface-3);overflow:hidden}.bar b{display:block;height:100%;border-radius:5px;background:var(--primary)}
+.bar.hi b{background:var(--red)}.bar.mid b{background:var(--amber)}
+.dom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 90px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dom:last-child{border-bottom:0}
+.ov{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;z-index:50;padding:20px}
+.dlg{background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);width:min(520px,100%);padding:22px;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow:auto}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14182e;color:#fff;border-radius:12px;padding:11px 16px;font-size:14px;z-index:60;box-shadow:var(--shadow-lg)}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--surface);text-align:left;width:100%}
+.opt[aria-pressed=true]{border:2px solid var(--primary);padding:11px;background:#FBFBFF}
+.seat{display:grid;grid-template-columns:repeat(auto-fill,20px);gap:5px}.seat i{width:20px;height:20px;border-radius:5px;background:var(--primary)}.seat i.free{background:var(--green-soft);border:1.5px solid var(--green)}
+@media (max-width:860px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:4px}.side .grp,.ctx,.me{display:none}.nav{width:auto}main{padding:18px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7z"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',bed:'<path d="M2 20V8M2 16h20M22 20v-6a3 3 0 0 0-3-3H10v5"/><circle cx="6.5" cy="12.5" r="1.5"/>',home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',chev:'<path d="m9 18 6-6-6-6"/>',check:'<path d="M20 6 9 17l-5-5"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const MARK='<svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="cg" x1="5" y1="2.5" x2="40" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#3B4BA8"/><stop offset="1" stop-color="#0B6FA4"/></linearGradient></defs><path d="M20 2.5L35 7.5V19C35 28 28.5 34.5 20 38C11.5 34.5 5 28 5 19V7.5L20 2.5Z" fill="url(#cg)"/><path d="M20 11L12.5 24.5H27.5L20 11Z" stroke="#fff" stroke-opacity=".8" stroke-width="2" fill="none"/><circle cx="20" cy="11" r="3.7" fill="#FAFAFF"/><circle cx="12.5" cy="24.5" r="3.7" fill="#FAFAFF"/><circle cx="27.5" cy="24.5" r="3.7" fill="#FAFAFF"/><circle cx="20" cy="20" r="2.9" fill="#FFDBCD"/></svg>';
+
+const PRI={u:['Urgente','p-u','t-red'],b:['Entro 48 ore','p-b','t-amber'],p:['Programmata','p-p','t-blue']};
+const ST={nuova:['Nuova','t-red'],val:['In valutazione','t-amber'],uvm:['UVM programmata','t-blue'],posto:['In attesa di posto','t-amber'],att:['Attivata','t-green'],chiusa:['Chiusa','t-grey']};
+const SETT={adi:'Assistenza domiciliare (ADI)',odc:'Ospedale di Comunità',rsa:'RSA',hos:'Hospice',mmg:'Rientro a casa con il medico di famiglia'};
+const S={auth:'login',step:'cred',view:'home',id:null,filter:'tutte',req:null,
+ cases:[
+  {id:'S-2041',paz:'Rosa L.',eta:84,da:'Ospedale hub · Medicina interna',tipo:'Dimissione protetta',bisogno:'Dimissione giovedì: scompenso cardiaco stabilizzato, vive sola, non autonoma nelle scale.',pri:'u',st:'nuova',sla:4,mmg:'Dr.ssa Giulia Ferri',cdc:'CdC Catania Centro',prop:'odc',ass:null,step:1},
+  {id:'S-2038',paz:'Antonino P.',eta:77,da:'Medico di famiglia',tipo:'Richiesta ADI',bisogno:'Lesione da pressione al sacro, servono medicazioni a domicilio 3 volte a settimana.',pri:'b',st:'val',sla:19,mmg:'Dr. Paolo Longo',cdc:'CdC Ognina',prop:'adi',ass:'Infermiera M. Costa',step:2},
+  {id:'S-2036',paz:'Giuseppa R.',eta:89,da:'PUA · Casa della Comunità',tipo:'Valutazione multidimensionale',bisogno:'La figlia segnala cadute ripetute e perdita di autonomia. Possibile inserimento in RSA.',pri:'b',st:'uvm',sla:30,mmg:'Dr.ssa Giulia Ferri',cdc:'CdC Catania Centro',prop:'rsa',ass:'UVM distrettuale',step:3},
+  {id:'S-2033',paz:'Salvatore M.',eta:71,da:'Ospedale hub · Oncologia',tipo:'Cure palliative',bisogno:'Paziente oncologico in fase avanzata, la famiglia chiede assistenza a casa o hospice.',pri:'u',st:'posto',sla:9,mmg:'Dr. Paolo Longo',cdc:'CdC Librino',prop:'hos',ass:'Infermiera M. Costa',step:4},
+  {id:'S-2029',paz:'Carmela F.',eta:80,da:'Pronto soccorso',tipo:'Dimissione protetta',bisogno:'Frattura di polso trattata, serve aiuto per due settimane.',pri:'p',st:'att',sla:0,mmg:'Dr.ssa Anna Russo',cdc:'CdC Misterbianco',prop:'adi',ass:'Équipe ADI Nord',step:5},
+  {id:'S-2024',paz:'Vincenzo T.',eta:68,da:'Ospedale hub · Ortopedia',tipo:'Riabilitazione',bisogno:'Protesi d’anca, riabilitazione intensiva per 20 giorni.',pri:'p',st:'chiusa',sla:0,mmg:'Dr. Paolo Longo',cdc:'CdC Ognina',prop:'odc',ass:'Ospedale di Comunità',step:5}],
+ uvm:[{id:'U-118',caso:'S-2036',paz:'Giuseppa R.',eta:89,data:'Lun 21 dic, 10:00',luogo:'A domicilio',equipe:['MMG','Infermiere','Assistente sociale','Geriatra'],st:'Programmata'},
+  {id:'U-117',caso:'S-2041',paz:'Rosa L.',eta:84,data:'Ven 18 dic, 15:30',luogo:'In reparto, prima della dimissione',equipe:['MMG','Infermiere','Assistente sociale'],st:'Da compilare'},
+  {id:'U-112',caso:'S-2029',paz:'Carmela F.',eta:80,data:'Mar 15 dic',luogo:'Casa della Comunità',equipe:['MMG','Infermiere'],st:'Conclusa · PAI attivo'}],
+ vals:{adl:35,iadl:2,cog:4,braden:13,soc:'Vive sola, figlia lontana',san:'Instabile'}};
+const caseById=id=>S.cases.find(c=>c.id===id);
+
+/* ---------------- LOGIN ---------------- */
+function vLogin(){const hero=`<div class="hero"><div class="brandrow" style="color:#fff">${MARK}Rete <span style="color:#cfd6ff">Medica</span></div>
+ <div><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">Area COT</span><h1 style="margin-top:14px">Centrale Operativa Territoriale</h1>
+ <ul><li><span>1</span>Ricevi le segnalazioni da ospedale, medici di famiglia e Case della Comunità</li><li><span>2</span>Organizzi la valutazione multidimensionale (UVM) e il piano assistenziale</li><li><span>3</span>Trovi il posto giusto: domicilio, Ospedale di Comunità, RSA o hospice</li></ul></div>
+ <p class="sm" style="opacity:.8;margin:0">Accesso riservato al personale autorizzato dalla ASP. Ogni accesso è registrato.</p></div>`;
+ let f='';
+ if(S.step==='cred')f=`<form class="box" id="fcred"><div class="brandrow">${MARK}Rete <b>Medica</b><span class="tag t-blue" style="margin-left:6px">COT</span></div><h2 style="font-size:24px">Accedi all’area COT</h2>
+  <div class="field"><label for="em">Email aziendale</label><input class="in" id="em" type="email" autocomplete="username" placeholder="nome.cognome@asp.example.it" value="m.costa@asp-catania.example.it"></div>
+  <div class="field"><label for="pw">Password</label><input class="in" id="pw" type="password" autocomplete="current-password" value="••••••••••"></div>
+  <div style="display:flex;justify-content:space-between;font-size:13.5px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked> Ricordami su questo computer</label><a href="#" data-act="forgot">Password dimenticata?</a></div>
+  <p id="err" class="sm" style="color:var(--red);margin:0" role="alert"></p>
+  <button class="btn full">Accedi</button>
+  <div class="note">${ic('lock',18)}<span>Dopo la password ti chiediamo un codice di verifica. È la stessa utenza del gestionale: vedi l’area COT se la ASP ti ha dato questo ruolo.</span></div>
+  <p class="sm mut" style="margin:0;text-align:center">Non hai un account? <a href="#" data-act="toReq">Richiedi un account COT</a></p>
+  <p class="xs faint" style="margin:0;text-align:center"><a href="https://www.retemedicaitalia.it" class="faint">← Torna al sito</a></p></form>`;
+ if(S.step==='otp')f=`<form class="box" id="fotp"><div class="brandrow">${MARK}Rete <b>Medica</b><span class="tag t-blue" style="margin-left:6px">COT</span></div><h2 style="font-size:24px">Codice di verifica</h2>
+  <p class="mut" style="margin:0">Inserisci il codice a 6 cifre generato dall’app di autenticazione (o arrivato via SMS al numero che finisce con 42).</p>
+  <div class="otp">${[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="Cifra ${i+1}" data-otp="${i}">`).join('')}</div>
+  <p id="err" class="sm" style="color:var(--red);margin:0" role="alert"></p>
+  <button class="btn full">Verifica ed entra</button><button type="button" class="btn ghost" data-act="demoOtp">Usa il codice di esempio</button>
+  <button type="button" class="btn ghost" data-act="back">← Indietro</button></form>`;
+ if(S.step==='req')f=`<form class="box" id="freq" style="width:min(520px,100%)"><div class="brandrow">${MARK}Rete <b>Medica</b><span class="tag t-blue" style="margin-left:6px">COT</span></div><h2 style="font-size:24px">Richiedi un account COT</h2>
+  <p class="mut" style="margin:0">La richiesta va all’amministratore della tua ASP, che conferma il ruolo e attiva l’account.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="rn">Nome</label><input class="in" id="rn" required></div><div class="field"><label for="rc">Cognome</label><input class="in" id="rc" required></div></div>
+  <div class="field"><label for="re">Email aziendale</label><input class="in" id="re" type="email" placeholder="nome.cognome@asp.example.it" required></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="ra">ASP e distretto</label><select class="in" id="ra"><option>ASP Catania · Distretto Catania Centro</option><option>ASP Catania · Distretto Acireale</option><option>ASP Catania · Distretto Paternò</option><option>Altra ASP</option></select></div>
+  <div class="field"><label for="rr">Ruolo</label><select class="in" id="rr"><option>Coordinatore COT</option><option>Infermiere COT</option><option>Componente UVM</option><option>Assistente sociale</option><option>Medico di famiglia</option><option>Direzione di distretto</option></select></div></div>
+  <div class="field"><label for="rm">Note (facoltativo)</label><textarea class="in" id="rm" rows="2" placeholder="Per esempio: struttura, turno, chi ti ha indicato"></textarea></div>
+  <label class="sm" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="rp" style="margin-top:3px"> Ho letto l’informativa privacy. I miei dati servono solo per creare l’account.</label>
+  <p id="err" class="sm" style="color:var(--red);margin:0" role="alert"></p>
+  <button class="btn full">Invia la richiesta</button><button type="button" class="btn ghost" data-act="back">← Torna all’accesso</button></form>`;
+ if(S.step==='reqok')f=`<div class="box" style="text-align:center;align-items:center"><span class="av" style="width:64px;height:64px;background:var(--green-soft);color:var(--green-ink)">${ic('check',30)}</span><h2 style="font-size:22px">Richiesta inviata</h2>
+  <p class="mut" style="margin:0">L’amministratore della ${esc(S.req.asp)} la vede nella sua area. Ti scriviamo a <b>${esc(S.req.em)}</b> quando l’account è attivo, con il link per scegliere la password e attivare il codice di verifica.</p>
+  <button class="btn sec" data-act="back">Torna all’accesso</button></div>`;
+ return `<div class="lg">${hero}<div class="form">${f}</div></div>`}
+
+/* ---------------- SHELL ---------------- */
+const NAV=[['home','Cruscotto','grid'],['seg','Segnalazioni','inbox'],['uvm','Valutazioni UVM','users'],['posti','Posti e risorse','bed'],['adi','Domicilio (ADI)','home'],['rep','Indicatori','chart']];
+function shell(body){const open=S.cases.filter(c=>c.st==='nuova').length;
+ return `<div class="shell"><nav class="side" aria-label="Menu COT"><div class="brandrow" style="padding:4px 8px 12px">${MARK}Rete <b>Medica</b></div>
+ <div class="ctx"><b>COT Distretto Catania Centro</b>ASP Catania · 7 giorni su 7</div><div class="grp">Centrale operativa</div>
+ ${NAV.map(([k,l,i])=>`<button class="nav" data-nav="${k}" ${S.view===k||(k==='seg'&&S.view==='caso')||(k==='uvm'&&S.view==='scheda')?'aria-current="page"':''}>${ic(i)}${l}${k==='seg'&&open?`<span class="cnt">${open}</span>`:''}</button>`).join('')}
+ <div class="me"><span class="av">MC</span><div class="sm" style="flex:1"><b style="display:block">Maria Costa</b><span class="mut xs">Coordinatrice infermieristica COT</span></div><button class="btn ghost" data-act="logout" aria-label="Esci" title="Esci">${ic('out')}</button></div></nav>
+ <main id="main">${body}</main></div>`}
+const top=(t,sub,acts='')=>`<div class="top"><div>${sub?`<div class="crumb">${sub}</div>`:''}<h1>${t}</h1></div><div class="sp">${acts}</div></div>`;
+function row(c,k){return `<tr data-caso="${c.id}"><td><span class="pri ${PRI[c.pri][1]}" title="${PRI[c.pri][0]}"></span></td><td><b>${esc(c.paz)}</b>, ${c.eta}<div class="xs mut">${c.id}</div></td><td>${esc(c.tipo)}<div class="xs mut">${esc(k?SETT[c.prop]:c.da)}</div></td>${k?'':`<td>${esc(SETT[c.prop])}</td>`}
+ <td>${c.sla?`<span class="tag ${c.sla<=6?'t-red':c.sla<=24?'t-amber':'t-grey'}">${ic('clock',13)} ${c.sla} h</span>`:'<span class="faint">—</span>'}</td><td><span class="tag ${ST[c.st][1]}">${ST[c.st][0]}</span></td>${k?'':`<td class="sm">${c.ass?esc(c.ass):'<span class="faint">Da assegnare</span>'}</td>`}</tr>`}
+const tableCases=(l,k)=>`<div class="tbl"><table><thead><tr><th></th><th>Paziente</th><th>${k?'Segnalazione e setting':'Segnalazione'}</th>${k?'':'<th>Setting proposto</th>'}<th>Scadenza</th><th>Stato</th>${k?'':'<th>Assegnata a</th>'}</tr></thead><tbody>${l.map(c=>row(c,k)).join('')}</tbody></table></div>`;
+const kpi=(l,v,sub,tone)=>`<div class="card kpi"><div class="l">${l}</div><div class="v" style="${tone?`color:var(--${tone})`:''}">${v}</div><div class="xs mut">${sub}</div></div>`;
+
+function vHome(){const open=S.cases.filter(c=>!['att','chiusa'].includes(c.st));
+ return top('Buongiorno, Maria','Venerdì 18 dicembre 2026',`<button class="btn sec" data-nav="uvm">${ic('users')}Valutazioni UVM</button><button class="btn" data-act="newSeg">+ Nuova segnalazione</button>`)+
+ `<div class="grid g4" style="margin-bottom:16px">${kpi('Segnalazioni aperte',open.length,`${S.cases.filter(c=>c.pri==='u'&&!['att','chiusa'].includes(c.st)).length} urgenti`,'red')}${kpi('Dimissioni protette oggi','3','dall’ospedale hub')}${kpi('UVM questa settimana','6','2 a domicilio')}${kpi('Presa in carico media','31 h','obiettivo: entro 48 ore','green')}</div>
+ <div class="grid g2"><div class="card"><div class="card-head"><div><h2>Da gestire ora</h2><p>Ordinate per priorità e scadenza.</p></div><button class="btn ghost sp" data-nav="seg">Tutte ${ic('chev',16)}</button></div>${tableCases(open.sort((a,b)=>(a.sla||99)-(b.sla||99)).slice(0,4),1)}</div>
+ <div class="grid" style="gap:16px;align-content:start"><div class="card"><div class="card-head"><div><h2>Posti liberi oggi</h2><p>Nel distretto e nelle strutture convenzionate.</p></div></div>
+ ${[['Ospedale di Comunità',3,20],['RSA convenzionate',2,64],['Hospice',1,8],['ADI · accessi disponibili',14,120]].map(([l,f,t])=>`<div style="margin-bottom:12px"><div class="sm" style="display:flex;justify-content:space-between"><b>${l}</b><span><b>${f}</b> ${f===1?'libero':'liberi'} · ${t-f}/${t} occupati</span></div><div class="bar ${f/t<.1?'hi':f/t<.2?'mid':''}"><b style="width:${100-f/t*100}%"></b></div></div>`).join('')}
+ <button class="btn ghost" data-nav="posti" style="padding:0">Apri posti e risorse ${ic('chev',16)}</button></div>
+ <div class="card"><div class="card-head"><div><h2>Prossime UVM</h2></div></div>${S.uvm.filter(u=>!u.st.startsWith('Conclusa')).map(u=>`<button class="opt" data-uvm="${u.id}" style="margin-bottom:8px">${ic('users')}<span style="flex:1"><b style="display:block">${esc(u.paz)}, ${u.eta}</b><span class="xs mut">${u.data} · ${esc(u.luogo)}</span></span><span class="tag ${u.st==='Programmata'?'t-blue':'t-amber'}">${u.st}</span></button>`).join('')}</div></div></div>`}
+
+function vSeg(){const f=S.filter;const fm={tutte:()=>true,nuova:c=>c.st==='nuova',val:c=>c.st==='val'||c.st==='uvm',posto:c=>c.st==='posto',att:c=>c.st==='att',chiusa:c=>c.st==='chiusa'};
+ return top('Segnalazioni','Transizioni tra ospedale, territorio e domicilio',`<button class="btn" data-act="newSeg">+ Nuova segnalazione</button>`)+
+ `<div class="chips" style="margin-bottom:14px">${[['tutte','Tutte'],['nuova','Nuove'],['val','In valutazione'],['posto','In attesa di posto'],['att','Attivate'],['chiusa','Chiuse']].map(([k,l])=>`<button class="chip" aria-pressed="${f===k}" data-filter="${k}">${l}</button>`).join('')}</div>
+ <div class="card" style="padding:0;overflow:hidden">${tableCases(S.cases.filter(fm[f]))}</div>
+ <p class="xs faint" style="margin-top:10px">Arrivano dalle dimissioni dell’ospedale, dal pronto soccorso, dai medici di famiglia e dal Punto Unico di Accesso delle Case della Comunità.</p>`}
+
+function vCaso(){const c=caseById(S.id);const steps=['Segnalazione ricevuta','Validata dalla COT','Valutazione UVM','Setting assegnato','Presa in carico attivata'];
+ return top(`${esc(c.paz)}, ${c.eta} anni`,`<button data-nav="seg">Segnalazioni</button> / ${c.id}`,`<button class="btn sec">${ic('phone')}Contatta caregiver</button><button class="btn sec" data-act="avvisaMmg">Avvisa il medico di famiglia</button>`)+
+ `<div class="grid g2"><div class="grid" style="gap:16px;align-content:start">
+ <div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="tag ${PRI[c.pri][2]}">${PRI[c.pri][0]}</span><span class="tag ${ST[c.st][1]}">${ST[c.st][0]}</span>${c.sla?`<span class="tag t-grey">${ic('clock',13)} ${c.sla} h alla scadenza</span>`:''}</div>
+ <h2 style="font-size:18px">${esc(c.tipo)}</h2><p style="margin:6px 0 12px">${esc(c.bisogno)}</p>
+ <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px" class="sm"><div><div class="xs mut">Da</div><b class="sm">${esc(c.da)}</b></div><div><div class="xs mut">Medico di famiglia</div><b class="sm">${esc(c.mmg)}</b></div><div><div class="xs mut">Casa della Comunità</div><b class="sm">${esc(c.cdc)}</b></div></div></div>
+ <div class="note ai">${ic('spark')}<div><b>Proposta: ${esc(SETT[c.prop])}</b><div class="sm">In base alla segnalazione e alla valutazione: ${c.prop==='odc'?'servono assistenza infermieristica continua per 10–15 giorni e monitoraggio, ma non più l’ospedale.':c.prop==='adi'?'il bisogno è infermieristico e programmabile, a casa c’è un caregiver.':c.prop==='rsa'?'perdita di autonomia stabile e rete familiare assente.':c.prop==='hos'?'bisogno di cure palliative con sintomi da controllare.':'quadro stabile.'} È un suggerimento: decide l’équipe.</div>
+ <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-act="assign" data-set="${c.prop}">Assegna ${esc(SETT[c.prop])}</button><button class="btn sec sm" data-act="chooseSet">Scegli un altro setting</button><button class="btn sec sm" data-act="planUvm">Programma UVM</button></div></div></div>
+ <div class="card"><div class="card-head"><div><h2>Documenti</h2></div></div>${[['Scheda di segnalazione','oggi, 08:12'],['Lettera di dimissione (bozza)','oggi, 07:40'],['Terapia in corso','ieri']].map(([d,t])=>`<div class="opt" style="margin-bottom:8px">${ic('file')}<span style="flex:1"><b class="sm">${d}</b><span class="xs mut" style="display:block">${t}</span></span></div>`).join('')}</div></div>
+ <div class="card"><div class="card-head"><div><h2>Percorso</h2><p>Ogni passaggio è registrato con chi l’ha fatto.</p></div></div><ol class="tl">${steps.map((s,i)=>`<li class="${i+1<c.step?'done':i+1===c.step?'now':''}"><span class="dot">${i+1<c.step?ic('check',14):i+1}</span><div><b class="sm">${s}</b><div class="xs mut">${i+1<c.step?['08:12 · sistema','09:05 · M. Costa','UVM U-117','',''][i]||'fatto':i+1===c.step?'in corso':'—'}</div></div></li>`).join('')}</ol>
+ ${c.ass?`<div class="xs mut">Assegnata a: <b>${esc(c.ass)}</b></div>`:''}</div></div>`}
+
+function vUvm(){return top('Valutazioni UVM','Unità di Valutazione Multidimensionale del distretto',`<button class="btn" data-act="planUvm">+ Programma UVM</button>`)+
+ `<div class="card" style="padding:0;overflow:hidden"><div class="tbl" style="border:0"><table><thead><tr><th>Data</th><th>Paziente</th><th>Luogo</th><th>Équipe</th><th>Stato</th></tr></thead><tbody>${S.uvm.map(u=>`<tr data-uvm="${u.id}"><td class="sm">${u.data}</td><td><b>${esc(u.paz)}</b>, ${u.eta}<div class="xs mut">${u.id} · segnalazione ${u.caso}</div></td><td class="sm">${esc(u.luogo)}</td><td><div style="display:flex;gap:4px;flex-wrap:wrap">${u.equipe.map(e=>`<span class="tag t-grey">${e}</span>`).join('')}</div></td><td><span class="tag ${u.st.startsWith('Conclusa')?'t-green':u.st==='Programmata'?'t-blue':'t-amber'}">${u.st}</span></td></tr>`).join('')}</tbody></table></div></div>
+ <div class="note" style="margin-top:14px">${ic('users')}<span>L’UVM valuta insieme bisogni sanitari, autonomia, aspetti cognitivi e sociali, e decide il piano assistenziale individuale (PAI). Le scale qui sotto sono un esempio: la scheda ufficiale dipende dalla Regione.</span></div>`}
+
+function vScheda(){const u=S.uvm.find(x=>x.id===S.id);const v=S.vals;
+ const lvl=(x,a,b)=>x<=a?['Alto','t-red','hi']:x<=b?['Medio','t-amber','mid']:['Basso','t-green',''];
+ const doms=[['Autonomia nelle attività quotidiane','Indice di Barthel (0–100)',v.adl,100,lvl(v.adl,40,70)],['Attività strumentali','IADL (0–8)',v.iadl,8,lvl(v.iadl,2,5)],['Area cognitiva','Errori al test SPMSQ (0–10, più alto = peggio)',10-v.cog,10,lvl(10-v.cog,4,7)],['Rischio di lesioni da pressione','Scala di Braden (6–23)',v.braden,23,lvl(v.braden,12,16)]];
+ return top(`UVM · ${esc(u.paz)}, ${u.eta} anni`,`<button data-nav="uvm">Valutazioni UVM</button> / ${u.id}`,`<button class="btn sec" data-caso="${u.caso}">Apri segnalazione ${u.caso}</button>`)+
+ `<div class="grid g2"><div class="grid" style="gap:16px;align-content:start"><div class="card"><div class="card-head"><div><h2>Valutazione</h2><p>${u.data} · ${esc(u.luogo)}</p></div><span class="tag t-amber sp">Bisogno complessivo: alto</span></div>
+ ${doms.map(([t,s,x,m,l])=>`<div class="dom"><div><b class="sm">${t}</b><div class="xs mut">${s}</div></div><div class="bar ${l[2]}"><b style="width:${(1-x/m)*100}%"></b></div><span class="tag ${l[1]}">Bisogno ${l[0].toLowerCase()}</span></div>`).join('')}
+ <div class="dom"><div><b class="sm">Area sociale</b><div class="xs mut">Rete familiare e casa</div></div><span class="sm">${esc(v.soc)}</span><span class="tag t-red">Bisogno alto</span></div>
+ <div class="dom"><div><b class="sm">Area sanitaria</b><div class="xs mut">Stabilità clinica</div></div><span class="sm">${esc(v.san)}</span><span class="tag t-amber">Da monitorare</span></div></div>
+ <div class="note ai">${ic('spark')}<div><b>Proposta di setting: Ospedale di Comunità per 15 giorni, poi ADI</b><div class="sm">Autonomia molto ridotta e nessun caregiver a casa, ma niente bisogno di ricovero ospedaliero. Decide l’équipe; i criteri vanno validati con la ASP.</div></div></div></div>
+ <div class="grid" style="gap:16px;align-content:start"><div class="card"><div class="card-head"><div><h2>Piano assistenziale (PAI)</h2><p>Si firma alla fine della UVM.</p></div></div>
+ <div class="field" style="margin-bottom:10px"><label>Obiettivo</label><textarea class="in" rows="2">Recuperare l’autonomia nei trasferimenti e rientrare a casa in sicurezza.</textarea></div>
+ ${[['Setting','Ospedale di Comunità, poi ADI'],['Interventi','Infermiere ogni giorno, fisioterapia 3 volte a settimana, OSS al rientro'],['Durata','15 giorni + 30 giorni di ADI'],['Case manager','Infermiera M. Costa'],['Verifica','Lunedì 4 gennaio']].map(([k,x])=>`<div style="display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)" class="sm"><span class="mut">${k}</span><b>${x}</b></div>`).join('')}
+ <div class="grp" style="margin:14px 0 6px">Firme dell’équipe</div>${u.equipe.map((e,i)=>`<label class="sm" style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" ${i<2?'checked':''} data-sign> ${e}</label>`).join('')}
+ <button class="btn full" style="margin-top:12px" data-act="closeUvm" data-id="${u.id}">Chiudi la UVM e attiva il PAI</button></div></div></div>`}
+
+function vPosti(){const sets=[['Ospedale di Comunità · Catania Centro',20,17,'Degenza breve a guida infermieristica'],['Hospice · Distretto',8,7,'Cure palliative residenziali'],['RSA convenzionata Nord',40,39,'Lungodegenza e non autosufficienza'],['RSA convenzionata Sud',24,23,'Non autosufficienza']];
+ return top('Posti e risorse','Disponibilità aggiornata dalle strutture')+`<div class="grid g2"><div class="grid" style="gap:16px;align-content:start">${sets.map(([n,t,o,d])=>`<div class="card"><div class="card-head"><div><h2>${n}</h2><p>${d}</p></div><span class="tag ${t-o<=1?'t-red':'t-green'} sp">${t-o} ${t-o===1?'libero':'liberi'} su ${t}</span></div><div class="seat">${Array.from({length:Math.min(t,40)},(_,i)=>`<i class="${i>=o?'free':''}"></i>`).join('')}</div></div>`).join('')}</div>
+ <div class="grid" style="gap:16px;align-content:start"><div class="card"><div class="card-head"><div><h2>Lista d’attesa</h2></div></div>${S.cases.filter(c=>c.st==='posto'||c.st==='nuova').map(c=>`<button class="opt" data-caso="${c.id}" style="margin-bottom:8px"><span class="pri ${PRI[c.pri][1]}" style="margin-top:6px"></span><span style="flex:1"><b class="sm" style="display:block">${esc(c.paz)}, ${c.eta}</b><span class="xs mut">${esc(SETT[c.prop])}</span></span>${ic('chev',16)}</button>`).join('')}</div>
+ <div class="card"><div class="card-head"><div><h2>Assistenza domiciliare</h2><p>Accessi della settimana per équipe</p></div></div>${[['Équipe ADI Nord',62,80],['Équipe ADI Sud',44,40],['Cure palliative domiciliari',12,20]].map(([n,u,c])=>`<div style="margin-bottom:12px"><div class="sm" style="display:flex;justify-content:space-between"><b>${n}</b><span>${u}/${c}</span></div><div class="bar ${u>c?'hi':u/c>.85?'mid':''}"><b style="width:${Math.min(100,u/c*100)}%"></b></div></div>`).join('')}<p class="xs mut" style="margin:0">L’équipe Sud è oltre la capacità: valuta di assegnare a Nord.</p></div></div></div>`}
+function vAdi(){return top('Domicilio (ADI)','Prese in carico attive a domicilio')+`<div class="card" style="padding:0;overflow:hidden">${tableCases(S.cases.filter(c=>c.prop==='adi'))}</div><p class="xs faint" style="margin-top:10px">Le richieste di ADI dai medici di famiglia arrivano dal gestionale della Casa della Comunità («In attesa della COT»).</p>`}
+function vRep(){const r=[['Segnalazioni prese in carico entro 48 ore',87,'%'],['Dimissioni protette con setting pronto il giorno della dimissione',74,'%'],['UVM entro 7 giorni dalla richiesta',81,'%'],['Pazienti over 65 seguiti a domicilio',6.2,'%']];
+ return top('Indicatori','Ultimi 30 giorni · Distretto Catania Centro')+`<div class="grid g2"><div class="card">${r.map(([l,v,u])=>`<div style="margin-bottom:16px"><div class="sm" style="display:flex;justify-content:space-between;gap:10px"><b>${l}</b><span class="mono">${String(v).replace('.',',')}${u}</span></div><div class="bar"><b style="width:${u==='%'?Math.min(100,v*(v<10?10:1)):v}%"></b></div></div>`).join('')}<p class="xs faint" style="margin:0">Valori di esempio. Gli indicatori ufficiali si concordano con la ASP e la Regione.</p></div>
+ <div class="card"><div class="card-head"><div><h2>Da dove arrivano le segnalazioni</h2></div></div>${[['Ospedale (dimissioni)',46],['Medici di famiglia',27],['PUA delle Case della Comunità',18],['Pronto soccorso',9]].map(([l,v])=>`<div style="margin-bottom:12px"><div class="sm" style="display:flex;justify-content:space-between"><b>${l}</b><span>${v}%</span></div><div class="bar"><b style="width:${v*2}%"></b></div></div>`).join('')}</div></div>`}
+
+function render(){if(S.auth!=='in'){$('#app').innerHTML=vLogin();const o=document.querySelector('[data-otp="0"]');if(o)o.focus();return}
+ const v={home:vHome,seg:vSeg,caso:vCaso,uvm:vUvm,scheda:vScheda,posti:vPosti,adi:vAdi,rep:vRep}[S.view]();$('#app').innerHTML=shell(v)}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function go(v,id){S.view=v;S.id=id||null;try{history.replaceState(null,'','#'+v+(id?'-'+id:''))}catch(e){}render();window.scrollTo(0,0)}
+function dialog(html){$('#layer').innerHTML=`<div class="ov" data-close><div class="dlg" role="dialog">${html}</div></div>`}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-nav],[data-caso],[data-uvm],[data-filter],[data-close],[data-pick]');if(!t)return;const d=t.dataset;
+ if(d.close!==undefined){if(e.target===t)$('#layer').innerHTML='';return}
+ if(d.nav){go(d.nav);return}if(d.caso){go('caso',d.caso);return}if(d.uvm){go('scheda',d.uvm);return}if(d.filter){S.filter=d.filter;render();return}
+ if(d.pick){document.querySelectorAll('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',x===t));return}
+ const a=d.act;e.preventDefault();
+ if(a==='toReq'){S.step='req';render()}else if(a==='back'){S.step='cred';render()}else if(a==='forgot')toast('Ti mandiamo un link all’email aziendale per scegliere una nuova password.');
+ else if(a==='demoOtp'){'482913'.split('').forEach((n,i)=>document.querySelector(`[data-otp="${i}"]`).value=n)}
+ else if(a==='logout'){S.auth='login';S.step='cred';render()}
+ else if(a==='assign'){const c=caseById(S.id);c.st=c.prop==='adi'||c.prop==='mmg'?'att':'posto';c.step=Math.max(c.step,4);c.ass=c.ass||SETT[c.prop];c.sla=c.st==='att'?0:c.sla;render();toast(`${SETT[d.set]} assegnato. Avvisati il medico di famiglia e la struttura.`)}
+ else if(a==='chooseSet'){dialog(`<h2 style="font-size:19px">Scegli il setting</h2>${Object.entries(SETT).map(([k,v])=>`<button class="opt" data-pick="${k}" aria-pressed="${k===caseById(S.id).prop}"><b class="sm">${v}</b></button>`).join('')}<div class="field"><label>Motivo della scelta</label><textarea class="in" rows="2" placeholder="Obbligatorio se diverso dalla proposta"></textarea></div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" data-close>Annulla</button><button class="btn" data-act="setOk">Conferma</button></div>`)}
+ else if(a==='setOk'){const p=document.querySelector('[data-pick][aria-pressed=true]');const c=caseById(S.id);if(p){c.prop=p.dataset.pick}$('#layer').innerHTML='';render();toast('Setting aggiornato: '+SETT[c.prop])}
+ else if(a==='planUvm'){dialog(`<h2 style="font-size:19px">Programma una UVM</h2><div class="field"><label>Paziente</label><select class="in">${S.cases.filter(c=>!['att','chiusa'].includes(c.st)).map(c=>`<option ${c.id===S.id?'selected':''}>${esc(c.paz)} · ${c.id}</option>`).join('')}</select></div><div class="grid" style="grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label>Data e ora</label><input class="in" type="datetime-local" value="2026-12-21T10:00"></div><div class="field"><label>Luogo</label><select class="in"><option>A domicilio</option><option>In reparto</option><option>Casa della Comunità</option><option>In video</option></select></div></div><div class="field"><label>Équipe</label><div class="chips">${['MMG','Infermiere','Assistente sociale','Geriatra','Fisiatra','Palliativista'].map((x,i)=>`<label class="chip"><input type="checkbox" ${i<3?'checked':''}> ${x}</label>`).join('')}</div></div><div class="note sm">Gli inviti arrivano nel gestionale e per email. Il caregiver riceve data e luogo.</div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" data-close>Annulla</button><button class="btn" data-act="uvmOk">Programma</button></div>`)}
+ else if(a==='uvmOk'){$('#layer').innerHTML='';const c=S.id&&caseById(S.id);if(c&&c.st!=='uvm'){c.st='uvm';c.step=Math.max(c.step,3)}render();toast('UVM programmata. Inviti inviati all’équipe.')}
+ else if(a==='closeUvm'){const signed=[...document.querySelectorAll('[data-sign]')].every(x=>x.checked);if(!signed){toast('Mancano le firme di alcuni componenti dell’équipe.');return}const u=S.uvm.find(x=>x.id===d.id);u.st='Conclusa · PAI attivo';const c=caseById(u.caso);c.st='posto';c.step=4;c.prop='odc';go('uvm');toast('UVM chiusa. PAI attivo e richiesta di posto inviata all’Ospedale di Comunità.')}
+ else if(a==='avvisaMmg')toast('Il medico di famiglia riceve l’avviso nel suo gestionale.');
+ else if(a==='newSeg'){dialog(`<h2 style="font-size:19px">Nuova segnalazione</h2><div class="field"><label>Codice fiscale del paziente</label><input class="in mono" placeholder="16 caratteri"></div><div class="field"><label>Da</label><select class="in"><option>Telefonata del medico di famiglia</option><option>PUA della Casa della Comunità</option><option>Reparto ospedaliero</option><option>Pronto soccorso</option><option>Servizi sociali del Comune</option></select></div><div class="field"><label>Bisogno</label><textarea class="in" rows="3"></textarea></div><div class="field"><label>Priorità</label><select class="in"><option>Urgente (entro 24 ore)</option><option selected>Entro 48 ore</option><option>Programmata</option></select></div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" data-close>Annulla</button><button class="btn" data-act="segOk">Crea</button></div>`)}
+ else if(a==='segOk'){$('#layer').innerHTML='';toast('Segnalazione creata.')}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.otp!==undefined&&t.value){const n=document.querySelector(`[data-otp="${+t.dataset.otp+1}"]`);if(n)n.focus()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;const err=document.getElementById('err');
+ if(f.id==='fcred'){const em=$('#em').value.trim();if(!/@/.test(em)){err.textContent='Inserisci l’email aziendale.';return}S.step='otp';render();return}
+ if(f.id==='fotp'){const code=[...document.querySelectorAll('[data-otp]')].map(x=>x.value).join('');if(!/^\d{6}$/.test(code)){err.textContent='Il codice ha 6 cifre.';return}S.auth='in';go('home');return}
+ if(f.id==='freq'){const n=$('#rn').value.trim(),c=$('#rc').value.trim(),em=$('#re').value.trim();if(!n||!c){err.textContent='Scrivi nome e cognome.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Controlla l’email aziendale.';return}if(!$('#rp').checked){err.textContent='Serve la conferma dell’informativa privacy.';return}
+  S.req={em,asp:$('#ra').value.split(' · ')[0]};S.step='reqok';render();return}});
+const h=location.hash.slice(1);if(h==='richiedi'){S.step='req'}
+render();
+}
+</script>
+</body>
+</html>
